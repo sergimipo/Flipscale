@@ -1,4 +1,4 @@
-// app/components/Reveal.js
+// components/Reveal.js
 'use client';
 
 import { useEffect, useRef } from 'react';
@@ -15,7 +15,7 @@ export default function Reveal({ children, direction = 'up', delay = 0, classNam
           }
         });
       },
-      { threshold: 0.15, rootMargin: '0px 0px -50px 0px' } // Se activa un poco antes de llegar al fondo
+      { threshold: 0.1 }
     );
 
     if (ref.current) observer.observe(ref.current);
@@ -25,6 +25,7 @@ export default function Reveal({ children, direction = 'up', delay = 0, classNam
   const dirClass = 
     direction === 'left' ? 'reveal-left' : 
     direction === 'right' ? 'reveal-right' : 
+    direction === 'down' ? 'reveal-down' :
     'reveal-up';
 
   return (

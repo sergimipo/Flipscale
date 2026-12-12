@@ -1,89 +1,23 @@
-/* app/globals.css */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-@layer base {
-  html {
-    -webkit-tap-highlight-color: transparent;
-    background-color: theme('colors.paper');
-  }
-  
-  body {
-    @apply bg-paper text-text-primary antialiased;
-    overflow-x: hidden;
-  }
-
-  /* CLAVE PARA DASHBOARDS FINANCIEROS: 
-     Hace que todos los números tengan el mismo ancho, alineando perfectamente 
-     los decimales y cifras en tablas y gráficos (como en Excel). */
-  .font-mono-nums {
-    font-variant-numeric: tabular-nums;
-  }
-}
-
-@layer components {
-  /* Botón primario serio y confiable (Azul Marino) */
-  .btn-primary {
-    @apply rounded-lg px-6 py-3 text-sm font-semibold text-white transition-all duration-200;
-    background-color: theme('colors.brand.900');
-    box-shadow: 0 2px 4px rgba(10, 25, 47, 0.15);
-  }
-  
-  .btn-primary:hover {
-    background-color: theme('colors.brand.800');
-    transform: translateY(-1px);
-    box-shadow: 0 4px 8px rgba(10, 25, 47, 0.2);
-  }
-
-  /* Botón secundario elegante */
-  .btn-ghost {
-    @apply rounded-lg border border-gray-200 bg-white px-6 py-3 text-sm font-semibold text-text-primary transition-all duration-200;
-  }
-  
-  .btn-ghost:hover {
-    background-color: theme('colors.brand.50');
-    border-color: theme('colors.brand.100');
-  }
-
-  /* Tarjeta del Dashboard (Modo Claro) */
-  .card {
-    @apply rounded-xl bg-paperCard p-5 shadow-card border border-gray-100/50;
-  }
-
-  /* Tarjeta del Dashboard (Modo Oscuro - usar con class="dark card") */
-  .dark .card {
-    @apply bg-obsidianCard border-gray-800 shadow-cardDark;
-  }
-}
-
-/* Animaciones sutiles (reemplazan a las anteriores demasiado llamativas) */
-@keyframes fade-in-up {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.animate-fade-in-up {
-  animation: fade-in-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-}/* Animaciones de Scroll (Scroll Reveal) */
+/* ═══ ANIMACIONES SCROLL REVEAL ═══ */
 .reveal {
   opacity: 0;
-  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), 
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
 }
 
 .reveal.visible {
   opacity: 1;
 }
 
-.reveal-up { transform: translateY(40px); }
+.reveal-up { transform: translateY(30px); }
 .reveal-up.visible { transform: translateY(0); }
 
-.reveal-left { transform: translateX(-40px); }
+.reveal-down { transform: translateY(-30px); }
+.reveal-down.visible { transform: translateY(0); }
+
+.reveal-left { transform: translateX(-30px); }
 .reveal-left.visible { transform: translateX(0); }
 
-.reveal-right { transform: translateX(40px); }
+.reveal-right { transform: translateX(30px); }
 .reveal-right.visible { transform: translateX(0); }
-
-/* Efecto especial para el Hero: primera página baja, luego desliza */
-.reveal-hero-down { transform: translateY(-20px); }
-.reveal-hero-down.visible { transform: translateY(0); }
