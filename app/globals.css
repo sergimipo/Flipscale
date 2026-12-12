@@ -65,4 +65,25 @@
 
 .animate-fade-in-up {
   animation: fade-in-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}/* Animaciones de Scroll (Scroll Reveal) */
+.reveal {
+  opacity: 0;
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+.reveal.visible {
+  opacity: 1;
+}
+
+.reveal-up { transform: translateY(40px); }
+.reveal-up.visible { transform: translateY(0); }
+
+.reveal-left { transform: translateX(-40px); }
+.reveal-left.visible { transform: translateX(0); }
+
+.reveal-right { transform: translateX(40px); }
+.reveal-right.visible { transform: translateX(0); }
+
+/* Efecto especial para el Hero: primera página baja, luego desliza */
+.reveal-hero-down { transform: translateY(-20px); }
+.reveal-hero-down.visible { transform: translateY(0); }
