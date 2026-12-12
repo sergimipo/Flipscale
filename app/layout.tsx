@@ -2,7 +2,7 @@
 import type { Metadata } from 'next';
 import { Inter, Instrument_Serif, Caveat } from 'next/font/google';
 import './globals.css';
-import BottomNav from './components/BottomNav';
+import BottomNav from '@/components/BottomNav';
 
 // Inter: UI y cuerpo de texto (sans-serif limpia y profesional)
 const inter = Inter({
