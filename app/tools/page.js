@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import Reveal from './components/Reveal';
+import Reveal from '@/components/Reveal';
 
 const Logo = () => (
   <span className="flex items-center gap-2">
