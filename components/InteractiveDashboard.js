@@ -1,9 +1,11 @@
+// components/InteractiveDashboard.js
 'use client';
 
 import { useState, useEffect } from 'react';
 
+// viewBox ampliado a -1 -1 26 26 para que el stroke del billete no se recorte
 const IconMoney = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+  <svg width="24" height="24" viewBox="-1 -1 26 26" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
     <rect x="2" y="6" width="20" height="12" rx="2" /><circle cx="12" cy="12" r="3" /><path d="M6 12h.01" /><path d="M18 12h.01" />
   </svg>
 );
@@ -23,11 +25,12 @@ const IconChart = () => (
   </svg>
 );
 
+// Posiciones asimétricas + inclinación (deg) por icono
 const METRICS = [
-  { key: 'revenue', label: 'Facturación', value: 4820, suffix: ' €', change: '+22.3%', color: '#0A192F', Icon: IconMoney },
-  { key: 'orders', label: 'Ventas', value: 206, suffix: '', change: '+13.8%', color: '#3A506B', Icon: IconBox },
-  { key: 'profit', label: 'Beneficio', value: 1935, suffix: ' €', change: '+28.0%', color: '#10B981', Icon: IconSwap },
-  { key: 'margin', label: 'Margen', value: 40.1, suffix: '%', change: '+1.7pp', color: '#0A192F', Icon: IconChart },
+  { key: 'revenue', label: 'Facturación', value: 4820, suffix: ' €', change: '+22.3%', color: '#0A192F', Icon: IconMoney, pos: 'top-0 left-2',   tilt: -7, anim: 'animate-float-slow' },
+  { key: 'orders',  label: 'Ventas',      value: 206,  suffix: '',    change: '+13.8%', color: '#3A506B', Icon: IconBox,   pos: 'top-8 right-0',  tilt: 9,  anim: 'animate-float-medium' },
+  { key: 'profit',  label: 'Beneficio',   value: 1935, suffix: ' €',  change: '+28.0%', color: '#10B981', Icon: IconSwap,  pos: 'bottom-4 left-0', tilt: 6,  anim: 'animate-float-fast' },
+  { key: 'margin',  label: 'Margen',      value: 40.1, suffix: '%',   change: '+1.7pp', color: '#0A192F', Icon: IconChart, pos: 'bottom-0 right-6', tilt: -8, anim: 'animate-float-slow' },
 ];
 
 export default function InteractiveDashboard() {
@@ -90,22 +93,25 @@ export default function InteractiveDashboard() {
   );
 
   return (
-    <div className="w-full overflow-hidden">
-      {/* Desktop: iconos en esquinas CONTENIDOS (overflow-hidden evita solape con secciones) */}
-      <div className="hidden lg:block relative mx-auto w-full max-w-md py-16">
-        {METRICS.map(({ key, Icon }, i) => {
-          const pos = ['top-0 left-0', 'top-0 right-0', 'bottom-0 left-0', 'bottom-0 right-0'][i];
-          const anim = ['animate-float-slow', 'animate-float-medium', 'animate-float-fast', 'animate-float-slow'][i];
-          return (
-            <button key={key} type="button"
-              onMouseEnter={() => setActiveMetric(key)} onClick={() => setActiveMetric(key)}
-              className={`absolute ${pos} z-20 flex h-14 w-14 items-center justify-center rounded-2xl border bg-white text-brand-900 shadow-lg transition-all hover:scale-110 ${anim} ${
-                isActive(key) ? 'border-brand-900 ring-2 ring-brand-900/15' : 'border-brand-900/10'}`}
-              aria-label={key}>
+    <div className="w-full">
+      {/* Desktop: contenedor con padding lateral para que los iconos NO toquen el borde y no se corten */}
+      <div className="hidden lg:block relative mx-auto w-full max-w-md px-10 py-20">
+        {METRICS.map(({ key, Icon, pos, tilt, anim }) => (
+          <button
+            key={key}
+            type="button"
+            onMouseEnter={() => setActiveMetric(key)}
+            onClick={() => setActiveMetric(key)}
+            className={`absolute ${pos} z-20 flex h-14 w-14 items-center justify-center rounded-2xl border bg-white text-brand-900 shadow-lg transition-all hover:scale-110 ${anim} ${
+              isActive(key) ? 'border-brand-900 ring-2 ring-brand-900/15' : 'border-brand-900/10'}`}
+            aria-label={key}
+          >
+            {/* La inclinación va en el svg interior para no chocar con la animación de flotación del botón */}
+            <span style={{ transform: `rotate(${tilt}deg)`, display: 'inline-flex' }}>
               <Icon />
-            </button>
-          );
-        })}
+            </span>
+          </button>
+        ))}
         <div className="relative z-10">{card}</div>
       </div>
 
@@ -113,11 +119,11 @@ export default function InteractiveDashboard() {
       <div className="lg:hidden">
         {card}
         <div className="mt-6 grid grid-cols-4 gap-3">
-          {METRICS.map(({ key, label, Icon }) => (
+          {METRICS.map(({ key, label, Icon, tilt }) => (
             <button key={key} onClick={() => setActiveMetric(key)}
               className={`flex flex-col items-center gap-2 rounded-xl border bg-white p-3 text-brand-900 transition-all ${
                 isActive(key) ? 'border-brand-900 shadow-md' : 'border-brand-900/10'}`}>
-              <Icon />
+              <span style={{ transform: `rotate(${tilt}deg)`, display: 'inline-flex' }}><Icon /></span>
               <span className="text-[10px] font-medium text-text-secondary">{label}</span>
             </button>
           ))}
