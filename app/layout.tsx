@@ -25,7 +25,7 @@ export const viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#F5F5F0',
+  themeColor: '#0A192F',
 };
 
 export const metadata: Metadata = {
@@ -33,7 +33,10 @@ export const metadata: Metadata = {
   description:
     'Flipscale convierte cada venta y cada gasto en decisiones. Beneficio real por plataforma, en tiempo real, sin hojas de cálculo.',
   manifest: '/manifest.json',
-  icons: { icon: '/icon.svg', apple: '/icon-192.png' },
+  icons: {
+    icon: '/icon.svg',
+    apple: '/icon-192.png',
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
