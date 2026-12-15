@@ -5,11 +5,13 @@ import HorizontalScroll from '@/components/HorizontalScroll';
 import InteractiveDashboard from '@/components/InteractiveDashboard';
 
 const Logo = () => (
-  <span className="flex items-center gap-2">
-    <svg width="22" height="22" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M8 26V6h14" stroke="#0A192F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M8 16h10" stroke="#0A192F" strokeWidth="2.5" strokeLinecap="round" />
-      <path d="M18 14l6-6M24 8v6h-6" stroke="#0A192F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+  <span className="flex items-center gap-2.5">
+    <svg width="24" height="24" viewBox="0 0 1254 1254" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(0,1254) scale(0.1,-0.1)" fill="#0A192F" stroke="none">
+        <path d="M6890 8200 c-12 -7 -16 -40 -20 -157 l-5 -148 -530 -6 c-499 -5 -535 -7 -611 -27 -363 -95 -682 -326 -896 -649 -133 -199 -227 -424 -187 -448 5 -4 58 22 117 58 287 174 522 267 807 320 115 21 145 22 710 22 l590 0 3 -204 c4 -293 9 -296 238 -138 416 287 820 571 832 585 6 9 12 31 12 49 0 37 26 16 -400 325 -539 390 -594 428 -620 428 -14 0 -32 -5 -40 -10z"/>
+        <path d="M5645 6965 c-55 -36 -127 -83 -160 -104 -33 -22 -134 -87 -225 -147 -91 -59 -264 -172 -385 -252 -121 -79 -224 -152 -229 -162 -22 -48 -10 -58 471 -385 258 -175 505 -345 550 -377 83 -59 114 -69 149 -44 17 13 19 30 22 205 l4 190 486 3 c487 4 487 4 582 30 145 39 244 81 364 153 218 131 372 286 509 513 52 86 113 220 123 270 10 50 -15 50 -98 -1 -171 -104 -320 -165 -521 -217 -232 -59 -276 -61 -897 -58 l-555 3 -5 213 c-5 229 -6 232 -60 232 -14 0 -70 -29 -125 -65z"/>
+        <path d="M4575 6019 c-3 -19 -5 -304 -3 -634 l3 -600 24 -52 c13 -29 41 -69 63 -89 79 -71 63 -69 558 -69 431 0 446 1 490 21 60 28 126 98 145 153 12 34 15 94 15 261 l0 216 -127 82 c-71 45 -234 152 -363 238 -596 395 -756 498 -776 502 -19 3 -24 -1 -29 -29z"/>
+      </g>
     </svg>
     <span className="text-[15px] font-bold tracking-tight text-brand-900">FLIPSCALE</span>
   </span>
@@ -40,7 +42,6 @@ export default function Landing() {
       <section className="mx-auto max-w-7xl px-8 pt-16 pb-12 md:pt-24 md:pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           
-          {/* Columna izquierda: texto */}
           <div>
             <div className="animate-entry-down" style={{ animationDelay: '100ms' }}>
               <p className="text-lg font-medium text-text-secondary tracking-wide">— EL SISTEMA OPERATIVO DE TU REVENTA</p>
@@ -68,7 +69,6 @@ export default function Landing() {
             </div>
           </div>
 
-          {/* Columna derecha: dashboard interactivo */}
           <div className="animate-entry-up" style={{ animationDelay: '900ms' }}>
             <InteractiveDashboard />
           </div>

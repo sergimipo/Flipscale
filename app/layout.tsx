@@ -1,72 +1,7 @@
-import type { Metadata } from 'next';
-import { Inter, Instrument_Serif, Caveat } from 'next/font/google';
-import './globals.css';
-import BottomNav from '@/components/BottomNav';
-
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  weight: ['400', '500', '600', '700'],
-});
-
-const serif = Instrument_Serif({
-  subsets: ['latin'],
-  variable: '--font-serif',
-  weight: ['400'],
-});
-
-const script = Caveat({
-  subsets: ['latin'],
-  variable: '--font-script',
-  weight: ['500', '600'],
-});
-
-export const viewport = {
-  width: 'device-width',
-  initialScale: 1,
-  viewportFit: 'cover',
-  themeColor: '#0A192F',
-};
-
-export const metadata: Metadata = {
-  title: 'Flipscale — Reventa con inteligencia',
-  description:
-    'Flipscale convierte cada venta y cada gasto en decisiones. Beneficio real por plataforma, en tiempo real, sin hojas de cálculo.',
-  manifest: '/manifest.json',
-  icons: {
-    icon: '/icon.svg',
-    apple: '/icon-192.png',
-  },
-  appleWebApp: {
-    capable: true,
-    statusBarStyle: 'black-translucent',
-    title: 'Flipscale',
-  },
-};
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="es" className="scroll-smooth">
-      <body
-        className={`${inter.variable} ${serif.variable} ${script.variable} font-sans bg-paper text-brand-900 antialiased`}
-      >
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function () {
-                try {
-                  var t = localStorage.getItem('fs-theme');
-                  document.documentElement.style.backgroundColor = t === 'dark' ? '#0D0D0D' : '#F5F5F0';
-                } catch (e) {
-                  document.documentElement.style.backgroundColor = '#F5F5F0';
-                }
-              })();
-            `,
-          }}
-        />
-        {children}
-        <BottomNav />
-      </body>
-    </html>
-  );
-}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254" width="32" height="32">
+  <g transform="translate(0,1254) scale(0.1,-0.1)" fill="#0A192F" stroke="none">
+    <path d="M6890 8200 c-12 -7 -16 -40 -20 -157 l-5 -148 -530 -6 c-499 -5 -535 -7 -611 -27 -363 -95 -682 -326 -896 -649 -133 -199 -227 -424 -187 -448 5 -4 58 22 117 58 287 174 522 267 807 320 115 21 145 22 710 22 l590 0 3 -204 c4 -293 9 -296 238 -138 416 287 820 571 832 585 6 9 12 31 12 49 0 37 26 16 -400 325 -539 390 -594 428 -620 428 -14 0 -32 -5 -40 -10z"/>
+    <path d="M5645 6965 c-55 -36 -127 -83 -160 -104 -33 -22 -134 -87 -225 -147 -91 -59 -264 -172 -385 -252 -121 -79 -224 -152 -229 -162 -22 -48 -10 -58 471 -385 258 -175 505 -345 550 -377 83 -59 114 -69 149 -44 17 13 19 30 22 205 l4 190 486 3 c487 4 487 4 582 30 145 39 244 81 364 153 218 131 372 286 509 513 52 86 113 220 123 270 10 50 -15 50 -98 -1 -171 -104 -320 -165 -521 -217 -232 -59 -276 -61 -897 -58 l-555 3 -5 213 c-5 229 -6 232 -60 232 -14 0 -70 -29 -125 -65z"/>
+    <path d="M4575 6019 c-3 -19 -5 -304 -3 -634 l3 -600 24 -52 c13 -29 41 -69 63 -89 79 -71 63 -69 558 -69 431 0 446 1 490 21 60 28 126 98 145 153 12 34 15 94 15 261 l0 216 -127 82 c-71 45 -234 152 -363 238 -596 395 -756 498 -776 502 -19 3 -24 -1 -29 -29z"/>
+  </g>
+</svg>
