@@ -58,15 +58,15 @@ export default function InteractiveDashboard() {
   return (
     <div className="w-full">
       
-      {/* ═══ DESKTOP: Contenedor con padding para dar aire a los iconos ═══ */}
-      <div className="hidden lg:block relative py-20 px-20">
+      {/* ═══ DESKTOP: Contenedor con altura fija y padding controlado ═══ */}
+      <div className="hidden lg:block relative w-full" style={{ minHeight: '520px' }}>
         
-        {/* Icono superior izquierdo: Facturación */}
+        {/* Iconos en las 4 esquinas con coordenadas fijas */}
         <button
           type="button"
           onMouseEnter={() => setActiveMetric('revenue')}
           onClick={() => setActiveMetric('revenue')}
-          className={`absolute top-0 left-0 h-16 w-16 flex items-center justify-center rounded-2xl border bg-white text-brand-900 shadow-lg transition-all hover:scale-110 animate-float-slow z-20 ${
+          className={`absolute top-4 left-4 h-14 w-14 flex items-center justify-center rounded-2xl border bg-white text-brand-900 shadow-lg transition-all hover:scale-110 animate-float-slow z-20 ${
             isActive('revenue') ? 'border-brand-900 ring-2 ring-brand-900/15' : 'border-brand-900/10'
           }`}
           aria-label="Facturación"
@@ -74,12 +74,11 @@ export default function InteractiveDashboard() {
           <IconMoney />
         </button>
 
-        {/* Icono superior derecho: Ventas */}
         <button
           type="button"
           onMouseEnter={() => setActiveMetric('orders')}
           onClick={() => setActiveMetric('orders')}
-          className={`absolute top-0 right-0 h-16 w-16 flex items-center justify-center rounded-2xl border bg-white text-brand-900 shadow-lg transition-all hover:scale-110 animate-float-medium z-20 ${
+          className={`absolute top-4 right-4 h-14 w-14 flex items-center justify-center rounded-2xl border bg-white text-brand-900 shadow-lg transition-all hover:scale-110 animate-float-medium z-20 ${
             isActive('orders') ? 'border-brand-900 ring-2 ring-brand-900/15' : 'border-brand-900/10'
           }`}
           aria-label="Ventas"
@@ -87,12 +86,11 @@ export default function InteractiveDashboard() {
           <IconBox />
         </button>
 
-        {/* Icono inferior izquierdo: Beneficio */}
         <button
           type="button"
           onMouseEnter={() => setActiveMetric('profit')}
           onClick={() => setActiveMetric('profit')}
-          className={`absolute bottom-0 left-0 h-16 w-16 flex items-center justify-center rounded-2xl border bg-white text-brand-900 shadow-lg transition-all hover:scale-110 animate-float-fast z-20 ${
+          className={`absolute bottom-4 left-4 h-14 w-14 flex items-center justify-center rounded-2xl border bg-white text-brand-900 shadow-lg transition-all hover:scale-110 animate-float-fast z-20 ${
             isActive('profit') ? 'border-brand-900 ring-2 ring-brand-900/15' : 'border-brand-900/10'
           }`}
           aria-label="Beneficio"
@@ -100,12 +98,11 @@ export default function InteractiveDashboard() {
           <IconSwap />
         </button>
 
-        {/* Icono inferior derecho: Margen */}
         <button
           type="button"
           onMouseEnter={() => setActiveMetric('margin')}
           onClick={() => setActiveMetric('margin')}
-          className={`absolute bottom-0 right-0 h-16 w-16 flex items-center justify-center rounded-2xl border bg-white text-brand-900 shadow-lg transition-all hover:scale-110 animate-float-slow z-20 ${
+          className={`absolute bottom-4 right-4 h-14 w-14 flex items-center justify-center rounded-2xl border bg-white text-brand-900 shadow-lg transition-all hover:scale-110 animate-float-slow z-20 ${
             isActive('margin') ? 'border-brand-900 ring-2 ring-brand-900/15' : 'border-brand-900/10'
           }`}
           aria-label="Margen"
@@ -113,56 +110,58 @@ export default function InteractiveDashboard() {
           <IconChart />
         </button>
 
-        {/* Tarjeta central */}
-        <div className="relative z-10 rounded-2xl border border-brand-900/10 bg-white p-8 shadow-2xl shadow-brand-900/10">
-          <div className="mb-6 flex items-center justify-between">
-            <div className="flex gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-brand-900/20"></span>
-              <span className="h-2.5 w-2.5 rounded-full bg-brand-900/20"></span>
-              <span className="h-2.5 w-2.5 rounded-full bg-brand-900/20"></span>
+        {/* Tarjeta centrada absolutamente */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md z-10">
+          <div className="rounded-2xl border border-brand-900/10 bg-white p-8 shadow-2xl shadow-brand-900/10">
+            <div className="mb-6 flex items-center justify-between">
+              <div className="flex gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-brand-900/20"></span>
+                <span className="h-2.5 w-2.5 rounded-full bg-brand-900/20"></span>
+                <span className="h-2.5 w-2.5 rounded-full bg-brand-900/20"></span>
+              </div>
+              <span className="font-mono text-[10px] text-brand-900/40">flipscale.app</span>
             </div>
-            <span className="font-mono text-[10px] text-brand-900/40">flipscale.app</span>
-          </div>
 
-          <div className="mb-6">
-            <p className="mb-2 text-[11px] font-bold uppercase tracking-widest text-text-secondary">
-              {current.label}
-            </p>
-            <p className="font-mono-nums font-serif text-5xl font-bold" style={{ color: current.color }}>
-              {Math.round(animatedValue).toLocaleString('es-ES')}{current.suffix}
-            </p>
-            <p className="mt-2 text-sm font-medium" style={{ color: current.color }}>
-              ▲ {current.change} vs mes anterior
-            </p>
-          </div>
+            <div className="mb-6">
+              <p className="mb-2 text-[11px] font-bold uppercase tracking-widest text-text-secondary">
+                {current.label}
+              </p>
+              <p className="font-mono-nums font-serif text-5xl font-bold" style={{ color: current.color }}>
+                {Math.round(animatedValue).toLocaleString('es-ES')}{current.suffix}
+              </p>
+              <p className="mt-2 text-sm font-medium" style={{ color: current.color }}>
+                ▲ {current.change} vs mes anterior
+              </p>
+            </div>
 
-          <div className="h-24 w-full">
-            <svg viewBox="0 0 300 80" className="h-full w-full" preserveAspectRatio="none">
-              <defs>
-                <linearGradient id="miniChartGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor={current.color} stopOpacity="0.2" />
-                  <stop offset="100%" stopColor={current.color} stopOpacity="0" />
-                </linearGradient>
-              </defs>
-              <path d="M0,60 Q50,50 100,40 T200,25 T300,10 L300,80 L0,80 Z" fill="url(#miniChartGrad)" />
-              <path d="M0,60 Q50,50 100,40 T200,25 T300,10" fill="none" stroke={current.color} strokeWidth="2" strokeLinecap="round" />
-            </svg>
-          </div>
+            <div className="h-24 w-full">
+              <svg viewBox="0 0 300 80" className="h-full w-full" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="miniChartGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor={current.color} stopOpacity="0.2" />
+                    <stop offset="100%" stopColor={current.color} stopOpacity="0" />
+                  </linearGradient>
+                </defs>
+                <path d="M0,60 Q50,50 100,40 T200,25 T300,10 L300,80 L0,80 Z" fill="url(#miniChartGrad)" />
+                <path d="M0,60 Q50,50 100,40 T200,25 T300,10" fill="none" stroke={current.color} strokeWidth="2" strokeLinecap="round" />
+              </svg>
+            </div>
 
-          <div className="mt-6 flex gap-2">
-            {METRICS.map(({ key }) => (
-              <button
-                key={key}
-                onClick={() => setActiveMetric(key)}
-                className={`h-1 flex-1 rounded-full transition-all ${isActive(key) ? 'bg-brand-900' : 'bg-brand-900/10'}`}
-                aria-label={key}
-              />
-            ))}
+            <div className="mt-6 flex gap-2">
+              {METRICS.map(({ key }) => (
+                <button
+                  key={key}
+                  onClick={() => setActiveMetric(key)}
+                  className={`h-1 flex-1 rounded-full transition-all ${isActive(key) ? 'bg-brand-900' : 'bg-brand-900/10'}`}
+                  aria-label={key}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </div>
 
-      {/* ═══ MÓVIL/TABLET: Tarjeta arriba, iconos en fila abajo ═══ */}
+      {/* ═══ MÓVIL/TABLET ═══ */}
       <div className="lg:hidden">
         <div className="rounded-2xl border border-brand-900/10 bg-white p-8 shadow-2xl shadow-brand-900/10">
           <div className="mb-6 flex items-center justify-between">

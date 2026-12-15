@@ -1,3 +1,4 @@
+// app/page.js
 import Link from 'next/link';
 import Reveal from '@/components/Reveal';
 import HorizontalScroll from '@/components/HorizontalScroll';
@@ -18,6 +19,7 @@ export default function Landing() {
   return (
     <main className="min-h-screen bg-paper text-brand-900">
 
+      {/* ═══ NAV ═══ */}
       <header className="border-b border-brand-900/10 bg-paper/80 backdrop-blur-md sticky top-0 z-50">
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-8 py-6">
           <div className="animate-entry-down" style={{ animationDelay: '0ms' }}>
@@ -34,22 +36,25 @@ export default function Landing() {
         </nav>
       </header>
 
-      <section className="mx-auto max-w-7xl px-8 pt-24 pb-16 md:pt-32 md:pb-24">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      {/* ═══ HERO ═══ */}
+      <section className="mx-auto max-w-7xl px-8 pt-16 pb-12 md:pt-24 md:pb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          
+          {/* Columna izquierda: texto */}
           <div>
             <div className="animate-entry-down" style={{ animationDelay: '100ms' }}>
               <p className="text-lg font-medium text-text-secondary tracking-wide">— EL SISTEMA OPERATIVO DE TU REVENTA</p>
             </div>
 
             <div className="animate-entry-right" style={{ animationDelay: '300ms' }}>
-              <h1 className="mt-6 font-serif text-[60px] leading-[0.9] tracking-tight text-brand-900 md:text-[90px]">
+              <h1 className="mt-6 font-serif text-[56px] leading-[0.9] tracking-tight text-brand-900 md:text-[88px]">
                 Reventa con<br />
                 <span className="italic text-brand-800">inteligencia.</span>
               </h1>
             </div>
 
             <div className="animate-entry-up" style={{ animationDelay: '500ms' }}>
-              <p className="mt-8 max-w-lg text-xl leading-relaxed text-text-primary md:text-2xl">
+              <p className="mt-8 max-w-lg text-lg leading-relaxed text-text-primary md:text-xl">
                 Descripciones IA, limpieza de metadatos, atajos de iOS y un dashboard financiero. Todo en una sola app.
               </p>
             </div>
@@ -63,13 +68,18 @@ export default function Landing() {
             </div>
           </div>
 
-          <div className="animate-entry-up lg:pl-8" style={{ animationDelay: '900ms' }}>
+          {/* Columna derecha: dashboard interactivo */}
+          <div className="animate-entry-up" style={{ animationDelay: '900ms' }}>
             <InteractiveDashboard />
           </div>
+
         </div>
       </section>
 
+      {/* ═══ SCROLL HORIZONTAL: Producto + Precio ═══ */}
       <HorizontalScroll>
+        
+        {/* SLIDE 1: Producto */}
         <section className="w-screen flex-shrink-0 border-t border-brand-900/10 bg-paper">
           <div className="mx-auto max-w-7xl px-8 py-32 h-full flex flex-col justify-center min-h-screen">
             <Reveal direction="from-left">
@@ -98,6 +108,7 @@ export default function Landing() {
           </div>
         </section>
 
+        {/* SLIDE 2: Precio */}
         <section className="w-screen flex-shrink-0 border-t border-brand-900/10 bg-paper">
           <div className="mx-auto max-w-7xl px-8 py-32 h-full flex flex-col justify-center min-h-screen">
             <div className="grid grid-cols-12 gap-12">
@@ -123,8 +134,10 @@ export default function Landing() {
             </div>
           </div>
         </section>
+
       </HorizontalScroll>
 
+      {/* ═══ CTA FINAL ═══ */}
       <section className="border-t border-brand-900/10 bg-obsidian text-paper">
         <div className="mx-auto max-w-7xl px-8 py-40 text-center">
           <Reveal direction="up">
@@ -139,12 +152,14 @@ export default function Landing() {
         </div>
       </section>
 
+      {/* ═══ FOOTER ═══ */}
       <footer className="bg-obsidian text-paper">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-8 py-10 border-t border-paper/10">
           <Logo />
           <p className="text-sm text-paper/60">© {new Date().getFullYear()} Flipscale</p>
         </div>
       </footer>
+
     </main>
   );
 }
