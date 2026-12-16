@@ -17,36 +17,117 @@ import {
   Legend,
 } from 'recharts';
 
-function Logo({ className = 'h-9 w-9' }) {
+// ═══ PALETA ESTRICTA DEL HERO ═══
+const CHART = {
+  revenue: '#0A192F',
+  orders:  '#3A506B',
+  profit:  '#10B981',
+  expense: '#EF4444',
+  neutral: '#4B5563',
+  axis:    '#4B5563',
+  grid:    '#0A192F',
+};
+
+const PLATFORM = {
+  vinted:   { color: '#0A192F', letter: 'V', label: 'Vinted' },
+  wallapop: { color: '#3A506B', letter: 'W', label: 'Wallapop' },
+  etsy:     { color: '#10B981', letter: 'E', label: 'Etsy' },
+  otra:     { color: '#4B5563', letter: 'O', label: 'Otra' },
+  producto: { color: '#0A192F', letter: 'P', label: 'Producto' },
+  impuestos:{ color: '#3A506B', letter: 'I', label: 'Impuestos' },
+  embalaje: { color: '#EF4444', letter: 'B', label: 'Embalaje' },
+};
+
+// ═══ LOGO NUEVO ═══
+function Logo({ className = 'h-7 w-7' }) {
   return (
-    <svg viewBox="0 0 1024 1024" fill="none" className={className} aria-label="Flipscale">
-      <path
-        d="M 196.59 712.97 C189.30,715.48 186.78,715.52 184.65,713.17 C183.15,711.50 183.00,704.89 183.00,638.74 C183.00,592.74 183.39,563.28 184.07,558.32 C185.36,548.88 189.99,534.51 194.17,527.00 C207.43,503.13 228.27,486.12 254.50,477.77 L 261.50 475.54 L 366.92 475.24 C448.78,475.01 472.52,475.22 473.10,476.16 C474.02,477.66 473.47,478.75 454.14,514.00 C437.10,545.05 433.93,549.27 424.20,553.83 L 418.50 556.50 L 342.31 557.00 L 266.13 557.50 L 262.96 560.50 C261.22,562.15 259.29,564.62 258.67,566.00 C257.90,567.69 257.37,584.01 257.02,616.56 L 256.50 664.61 L 252.72 672.26 C248.11,681.58 241.09,689.45 232.02,695.49 C224.29,700.62 205.45,709.92 196.59,712.97 ZM 188.49 496.25 C186.85,498.86 185.16,501.00 184.75,501.00 C183.61,501.00 183.86,422.63 185.03,412.97 C187.33,394.01 194.26,379.66 207.47,366.50 C217.71,356.30 224.17,352.13 236.74,347.63 L 245.50 344.50 L 399.25 344.23 C527.92,344.01 553.00,344.18 553.00,345.32 C553.00,346.70 544.23,363.22 526.10,396.00 C518.13,410.41 514.67,415.65 510.43,419.71 C508.95,421.13 507.93,422.31 506.74,423.29 C500.98,428.03 491.32,428.03 405.73,428.02 C399.00,428.02 391.78,428.01 384.07,428.02 C276.91,428.03 273.25,428.09 265.50,430.03 C247.63,434.49 228.73,446.88 212.87,464.52 C205.31,472.93 193.53,488.27 188.49,496.25 ZM 390.03 710.95 C380.25,712.16 352.16,712.15 343.81,710.92 C329.90,708.88 317.61,704.11 310.74,698.08 C308.90,696.46 306.07,692.74 304.45,689.82 L 301.50 684.50 L 300.91 604.71 L 303.71 606.57 C340.30,630.90 378.65,638.37 428.50,630.88 C466.27,625.20 504.22,611.80 541.65,590.93 C580.14,569.46 613.48,544.60 647.16,512.25 C653.60,506.06 659.16,501.00 659.51,501.00 C660.23,501.00 643.46,525.77 635.13,537.00 C603.91,579.10 573.69,611.27 537.50,640.92 C488.77,680.85 437.92,705.00 390.03,710.95 ZM 595.02 519.99 C593.92,520.58 584.25,521.00 571.74,521.00 C569.38,521.00 567.24,521.02 565.29,521.04 C555.85,521.12 550.98,521.17 548.49,518.76 C545.84,516.19 545.88,510.85 545.97,499.82 C545.98,497.68 546.00,495.33 546.00,492.74 C546.00,469.46 546.03,469.09 548.22,467.56 C550.07,466.26 554.16,466.00 572.57,466.00 C592.39,466.00 594.85,466.18 596.21,467.75 C597.42,469.14 597.86,473.79 598.35,490.50 C599.01,512.68 598.39,518.19 595.02,519.99 Z"
-        fill="#09868b"
-      />
-      <path
-        d="M 533.41 684.05 C516.46,687.97 510.70,688.82 512.55,687.14 C513.07,686.66 517.10,683.88 521.50,680.95 C573.28,646.48 632.69,585.39 690.18,507.50 C712.00,477.95 736.93,439.88 758.95,402.50 C769.31,384.93 774.68,375.43 787.53,352.00 C799.87,329.51 801.06,327.15 800.29,326.69 C799.86,326.42 796.35,325.90 792.50,325.53 C788.65,325.16 780.33,324.25 774.00,323.50 C767.67,322.75 759.01,321.85 754.75,321.49 C750.49,321.12 747.00,320.44 747.00,319.96 C747.00,319.15 759.95,311.32 828.00,270.99 C843.12,262.02 865.96,248.46 878.75,240.85 C891.54,233.23 902.45,227.00 903.00,227.00 C903.66,227.00 903.99,258.83 903.96,320.75 L 903.92 414.50 L 901.07 411.18 C899.51,409.35 896.49,405.30 894.37,402.18 C882.18,384.25 872.63,371.00 871.90,371.00 C871.45,371.00 865.44,382.14 858.56,395.75 C825.16,461.80 796.13,506.29 757.94,550.00 C724.08,588.74 687.82,618.13 643.87,642.48 C609.79,661.35 575.07,674.42 533.41,684.05 ZM 675.37 431.93 C672.87,433.89 671.50,434.00 648.82,434.00 L 624.91 434.00 L 622.45 431.55 L 620.00 429.09 L 620.00 376.90 L 622.70 374.40 L 625.40 371.90 L 649.79 372.20 C674.05,372.50 674.19,372.51 676.09,374.86 C677.86,377.05 678.00,379.12 678.00,403.54 L 678.00 429.85 Z"
-        fill="#f9a712"
-      />
+    <svg viewBox="410 410 420 420" fill="none" className={className} aria-label="Flipscale">
+      <g transform="translate(0,1254) scale(0.1,-0.1)" fill="currentColor" stroke="none">
+        <path d="M6890 8200 c-12 -7 -16 -40 -20 -157 l-5 -148 -530 -6 c-499 -5 -535 -7 -611 -27 -363 -95 -682 -326 -896 -649 -133 -199 -227 -424 -187 -448 5 -4 58 22 117 58 287 174 522 267 807 320 115 21 145 22 710 22 l590 0 3 -204 c4 -293 9 -296 238 -138 416 287 820 571 832 585 6 9 12 31 12 49 0 37 26 16 -400 325 -539 390 -594 428 -620 428 -14 0 -32 -5 -40 -10z" />
+        <path d="M5645 6965 c-55 -36 -127 -83 -160 -104 -33 -22 -134 -87 -225 -147 -91 -59 -264 -172 -385 -252 -121 -79 -224 -152 -229 -162 -22 -48 -10 -58 471 -385 258 -175 505 -345 550 -377 83 -59 114 -69 149 -44 17 13 19 30 22 205 l4 190 486 3 c487 4 487 4 582 30 145 39 244 81 364 153 218 131 372 286 509 513 52 86 113 220 123 270 10 50 -15 50 -98 -1 -171 -104 -320 -165 -521 -217 -232 -59 -276 -61 -897 -58 l-555 3 -5 213 c-5 229 -6 232 -60 232 -14 0 -70 -29 -125 -65z" />
+        <path d="M4575 6019 c-3 -19 -5 -304 -3 -634 l3 -600 24 -52 c13 -29 41 -69 63 -89 79 -71 63 -69 558 -69 431 0 446 1 490 21 60 28 126 98 145 153 12 34 15 94 15 261 l0 216 -127 82 c-71 45 -234 152 -363 238 -596 395 -756 498 -776 502 -19 3 -24 -1 -29 -29z" />
+      </g>
     </svg>
   );
 }
 
-const PLATFORMS = {
-  vinted: { color: '#09B1BA', letter: 'V', label: 'Vinted' },
-  wallapop: { color: '#10B981', letter: 'W', label: 'Wallapop' },
-  etsy: { color: '#F1641E', letter: 'E', label: 'Etsy' },
-  otra: { color: '#64748b', letter: 'O', label: 'Otra' },
-  producto: { color: '#3b82f6', letter: 'P', label: 'Producto' },
-  impuestos: { color: '#8b5cf6', letter: 'I', label: 'Impuestos' },
-  embalaje: { color: '#ec4899', letter: 'B', label: 'Embalaje' },
-};
+// ═══ TOOLTIP INTERACTIVO ═══
+function ChartTooltip({ active, payload, label, suffix = '€' }) {
+  if (!active || !payload?.length) return null;
+  return (
+    <div className="rounded-lg border border-brand-900/10 bg-white px-4 py-3 shadow-2xl shadow-brand-900/10">
+      {label && (
+        <p className="mb-2 text-[11px] font-bold uppercase tracking-widest text-text-secondary">{label}</p>
+      )}
+      <div className="space-y-1.5">
+        {payload.map((entry) => {
+          const color = entry.color || entry.stroke || entry.fill || '#0A192F';
+          const val = Number(entry.value || 0);
+          return (
+            <div key={entry.dataKey || entry.name} className="flex items-center justify-between gap-8">
+              <span className="flex items-center gap-2 text-xs text-text-primary">
+                <span className="h-2 w-2 rounded-full" style={{ background: color }} />
+                {entry.name}
+              </span>
+              <span className="font-mono-nums text-sm font-bold" style={{ color }}>
+                {val.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} {suffix}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
-const fmt = (n) => n.toFixed(2) + ' €';
-const fmtShort = (n) => (n >= 1000 ? (n / 1000).toFixed(1) + 'k €' : n.toFixed(0) + ' €');
+// ═══ SPARKLINE MONOCROMO ═══
+function MiniSparkline({ data = [], color = '#0A192F', id, height = 56 }) {
+  if (data.length < 2) return <div style={{ height }} />;
+  const w = 300;
+  const h = 80;
+  const vals = data.map((d) => d[id] ?? 0);
+  const min = Math.min(...vals);
+  const max = Math.max(...vals);
+  const range = max - min || 1;
+  const step = w / (vals.length - 1);
+  const pts = vals.map((v, i) => [i * step, h - ((v - min) / range) * (h - 10) - 5]);
+  const line = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+  const area = `${line} L${w},${h} L0,${h} Z`;
+  const gid = `fs-sp-${id}`;
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} className="w-full" style={{ height }} preserveAspectRatio="none">
+      <defs>
+        <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor={color} stopOpacity="0.2" />
+          <stop offset="100%" stopColor={color} stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      <path d={area} fill={`url(#${gid})`} />
+      <path d={line} fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
+// ═══ KPI CARD ═══
+function StatCard({ title, value, color, data, dataKey, id }) {
+  return (
+    <div className="rounded-lg border border-brand-900/10 bg-white p-6 transition hover:shadow-card">
+      <p className="text-[11px] font-bold uppercase tracking-widest text-text-secondary">{title}</p>
+      <p className="font-mono-nums mt-2 font-serif text-4xl font-bold md:text-5xl" style={{ color }}>
+        {value}
+      </p>
+      {data && data.length > 1 && (
+        <div className="mt-4">
+          <MiniSparkline data={data} color={color} id={dataKey} height={48} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ═══ ICONO DE PLATAFORMA ═══
 function PlatformIcon({ name, size = 22 }) {
-  const p = PLATFORMS[name] || PLATFORMS.otra;
+  const p = PLATFORM[name] || PLATFORM.otra;
   return (
     <span
       className="flex shrink-0 items-center justify-center rounded-full font-bold text-white"
@@ -70,30 +151,11 @@ function ArrowIcon({ up, className = 'h-3 w-3' }) {
   );
 }
 
-function MetricCard({ title, value, color, data, dataKey, dark, id, sub }) {
-  const gid = `grad-${id}`;
-  return (
-    <div className={`rounded-xl border p-5 transition hover:shadow-lg ${dark ? 'border-white/10 bg-ink-900' : 'border-slate-200 bg-white'}`}>
-      <p className={`text-sm font-medium ${dark ? 'text-slate-400' : 'text-slate-600'}`}>{title}</p>
-      <p className="mt-1 font-display text-2xl font-bold" style={{ color }}>{value}</p>
-      <div className="mt-2 h-14">
-        <ResponsiveContainer width="100%" height="100%">
-          <AreaChart data={data} margin={{ top: 2, right: 0, bottom: 0, left: 0 }}>
-            <defs>
-              <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor={color} stopOpacity={0.25} />
-                <stop offset="100%" stopColor={color} stopOpacity={0} />
-              </linearGradient>
-            </defs>
-            <Area type="monotone" dataKey={dataKey} stroke={color} strokeWidth={2} fill={`url(#${gid})`} dot={false} />
-          </AreaChart>
-        </ResponsiveContainer>
-      </div>
-      {sub && <p className={`mt-2 text-xs ${dark ? 'text-slate-500' : 'text-slate-400'}`}>{sub}</p>}
-    </div>
-  );
-}
+// ═══ HELPERS ═══
+const fmt = (n) => Number(n || 0).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+const fmtShort = (n) => (n >= 1000 ? (n / 1000).toFixed(1) + 'k €' : n.toFixed(0) + ' €');
 
+// ═══ PÁGINA ═══
 export default function DashboardPage() {
   const [user, setUser] = useState(null);
   const [isPro, setIsPro] = useState(false);
@@ -107,7 +169,6 @@ export default function DashboardPage() {
   const [formAmount, setFormAmount] = useState('');
   const [formNote, setFormNote] = useState('');
   const [saving, setSaving] = useState(false);
-  const [theme, setTheme] = useState('dark');
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [toolsOpen, setToolsOpen] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -120,11 +181,7 @@ export default function DashboardPage() {
     gasto: ['producto', 'impuestos', 'embalaje'],
   };
 
-  useEffect(() => {
-    if (localStorage.getItem('fs-theme') === 'light') setTheme('light');
-  }, []);
-
-  // Abrir formulario desde el menú inferior móvil (?add=1 o evento)
+  // Abrir formulario desde URL o evento
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get('add') === '1') setShowForm(true);
@@ -132,22 +189,6 @@ export default function DashboardPage() {
     window.addEventListener('flipscale-open-add', open);
     return () => window.removeEventListener('flipscale-open-add', open);
   }, []);
-
-  const dark = theme === 'dark';
-
-  const c = {
-    page: dark ? 'bg-ink-950 text-white' : 'bg-paper text-ink-950',
-    header: dark ? 'border-white/10 bg-ink-950/80' : 'border-slate-200 bg-white/80',
-    sidebar: dark ? 'border-white/10 bg-ink-900' : 'border-slate-200 bg-white',
-    card: dark ? 'border-white/10 bg-ink-900' : 'border-slate-200 bg-white',
-    sub: dark ? 'text-slate-400' : 'text-slate-600',
-    faint: dark ? 'text-slate-500' : 'text-slate-400',
-    input: dark ? 'border-white/10 bg-ink-800 text-white placeholder:text-slate-500' : 'border-slate-200 bg-white text-ink-950 placeholder:text-slate-400',
-    row: dark ? 'border-white/10' : 'border-slate-200',
-    rowSoft: dark ? 'border-white/5' : 'border-slate-100',
-    navIdle: dark ? 'text-slate-400 hover:bg-white/5 hover:text-white' : 'text-slate-600 hover:bg-slate-100 hover:text-ink-950',
-    navActive: dark ? 'bg-brand-500/10 text-brand-400' : 'bg-brand-500/10 text-brand-700',
-  };
 
   const loadTransactions = async () => {
     const { data } = await supabase
@@ -181,7 +222,7 @@ export default function DashboardPage() {
     return () => supabase.removeChannel(channel);
   }, []);
 
-  // CARGAR PLAN (PRO O GRATUITO)
+  // CARGAR PLAN
   useEffect(() => {
     if (!user) return;
     supabase
@@ -195,7 +236,7 @@ export default function DashboardPage() {
       .catch(() => {});
   }, [user]);
 
-  // CONFIRMAR PAGO ÚNICO AL VOLVER DE STRIPE
+  // CONFIRMAR PAGO
   useEffect(() => {
     if (!user) return;
     const params = new URLSearchParams(window.location.search);
@@ -360,7 +401,7 @@ export default function DashboardPage() {
       map[cat].count++;
     });
     return Object.entries(map)
-      .map(([name, d]) => ({ name, ...d, beneficio: d.ingresos - d.gastos, color: (PLATFORMS[name] || PLATFORMS.otra).color }))
+      .map(([name, d]) => ({ name, ...d, beneficio: d.ingresos - d.gastos, color: (PLATFORM[name] || PLATFORM.otra).color }))
       .sort((a, b) => b.beneficio - a.beneficio);
   }, [filteredTransactions]);
 
@@ -383,14 +424,12 @@ export default function DashboardPage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-ink-950">
-        <Logo className="h-12 w-12 animate-pulse" />
+      <div className="flex min-h-screen items-center justify-center bg-paper">
+        <div className="h-12 w-12 animate-pulse text-brand-900"><Logo /></div>
       </div>
     );
   }
 
-  const axisColor = dark ? '#64748b' : '#94a3b8';
-  const gridColor = dark ? 'rgba(255,255,255,0.06)' : '#e2e8f0';
   const periodLabel =
     period === 'day' ? 'Últimas 24 horas' : period === 'week' ? 'Últimos 7 días' : period === 'month' ? 'Últimos 30 días' : 'Últimos 12 meses';
 
@@ -416,25 +455,23 @@ export default function DashboardPage() {
   ];
 
   return (
-    <div className={`min-h-screen ${c.page}`}>
+    <div className="min-h-screen bg-paper text-brand-900">
       {sidebarOpen && (
-        <div className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm" onClick={() => setSidebarOpen(false)} />
+        <div className="fixed inset-0 z-40 bg-brand-900/50 backdrop-blur-sm" onClick={() => setSidebarOpen(false)} />
       )}
 
       {/* SIDEBAR */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-60 flex-col border-r transition-transform duration-300 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-60 flex-col border-r border-brand-900/10 bg-white transition-transform duration-300 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
-        } ${c.sidebar}`}
+        }`}
       >
-        <div className={`flex h-16 items-center justify-between border-b px-6 ${c.row}`}>
-          <div className="flex items-center gap-3">
-            <Logo className="h-8 w-8" />
-            <span className="font-display text-base font-semibold tracking-wide">
-              FLIP<span className="text-accent-500">SCALE</span>
-            </span>
+        <div className="flex h-16 items-center justify-between border-b border-brand-900/10 px-6">
+          <div className="flex items-center gap-3 text-brand-900">
+            <Logo className="h-7 w-7" />
+            <span className="text-[15px] font-bold tracking-tight">FLIPSCALE</span>
           </div>
-          <button onClick={() => setSidebarOpen(false)} className={`rounded-lg p-1.5 transition ${c.navIdle}`} aria-label="Cerrar menú">
+          <button onClick={() => setSidebarOpen(false)} className="rounded-md p-1.5 text-brand-900/60 transition hover:bg-paper hover:text-brand-900" aria-label="Cerrar menú">
             <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
@@ -445,7 +482,7 @@ export default function DashboardPage() {
           <Link
             href="/dashboard"
             onClick={() => setSidebarOpen(false)}
-            className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${c.navActive}`}
+            className="flex items-center gap-3 rounded-md bg-brand-900/5 px-3 py-2.5 text-sm font-semibold text-brand-900 transition"
           >
             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M3 17l6-6 4 4 8-8" />
@@ -456,7 +493,7 @@ export default function DashboardPage() {
 
           <button
             onClick={() => setToolsOpen(!toolsOpen)}
-            className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium transition ${c.navIdle}`}
+            className="flex w-full items-center justify-between rounded-md px-3 py-2.5 text-sm font-medium text-text-secondary transition hover:bg-paper hover:text-brand-900"
           >
             <span className="flex items-center gap-3">
               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -476,13 +513,13 @@ export default function DashboardPage() {
             </svg>
           </button>
           <div className={`overflow-hidden transition-all duration-300 ${toolsOpen ? 'max-h-40' : 'max-h-0'}`}>
-            <div className={`ml-6 space-y-1 border-l pl-3 ${dark ? 'border-white/10' : 'border-slate-200'}`}>
+            <div className="ml-6 space-y-1 border-l border-brand-900/10 pl-3">
               {toolItems.map((item) => (
                 <Link
                   key={item.label}
                   href={item.href}
                   onClick={() => setSidebarOpen(false)}
-                  className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition ${c.navIdle}`}
+                  className="flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-text-secondary transition hover:bg-paper hover:text-brand-900"
                 >
                   {item.icon}
                   {item.label}
@@ -492,52 +529,46 @@ export default function DashboardPage() {
           </div>
         </nav>
 
-        <div className={`border-t px-6 py-4 ${c.row}`}>
-          <p className={`text-xs ${c.faint}`}>© 2026 Flipscale</p>
+        <div className="border-t border-brand-900/10 px-6 py-4">
+          <p className="text-xs text-brand-900/40">© 2026 Flipscale</p>
         </div>
       </aside>
 
       {/* HEADER */}
-      <header className={`sticky top-0 z-30 border-b backdrop-blur-xl ${c.header}`}>
+      <header className="sticky top-0 z-30 border-b border-brand-900/10 bg-paper/80 backdrop-blur-md">
         <div className="flex h-16 items-center justify-between px-4 sm:px-6">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setSidebarOpen(!sidebarOpen)}
-              className={`flex items-center gap-3 rounded-lg p-1.5 transition hover:opacity-80 ${
-                dark ? 'hover:bg-white/5' : 'hover:bg-slate-100'
-              }`}
+              className="flex items-center gap-3 rounded-md p-1.5 transition hover:bg-paper"
               aria-label="Abrir menú"
             >
-              <Logo className="h-8 w-8" />
-              <span className="hidden font-display text-base font-semibold tracking-wide sm:block">
-                FLIP<span className="text-accent-500">SCALE</span>
-              </span>
+              <Logo className="h-7 w-7 text-brand-900" />
+              <span className="hidden text-[15px] font-bold tracking-tight text-brand-900 sm:block">FLIPSCALE</span>
             </button>
 
-            <div className={`mx-1 h-8 w-px ${dark ? 'bg-white/10' : 'bg-slate-200'}`} />
+            <div className="mx-1 h-8 w-px bg-brand-900/10" />
 
             <div className="relative flex items-center gap-2 sm:gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-500 text-sm font-bold text-white">
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-900 text-sm font-bold text-paper">
                 {(user?.email || 'U').charAt(0).toUpperCase()}
               </div>
               <span
-                className={`rounded-full border px-2 py-0.5 text-[10px] font-bold sm:hidden ${
+                className={`rounded-md border px-2 py-0.5 text-[10px] font-bold sm:hidden ${
                   isPro
-                    ? 'border-accent-500/30 bg-accent-500/10 text-accent-500'
-                    : dark
-                      ? 'border-white/10 bg-white/5 text-slate-400'
-                      : 'border-slate-200 bg-slate-100 text-slate-500'
+                    ? 'border-brand-900/20 bg-brand-900/5 text-brand-900'
+                    : 'border-brand-900/10 bg-paper text-brand-900/50'
                 }`}
               >
                 {isPro ? 'PRO' : 'GRATIS'}
               </span>
               <div className="hidden sm:block">
-                <p className="text-sm font-semibold leading-tight">{user?.email}</p>
-                <p className={`text-xs ${isPro ? 'text-accent-500 font-semibold' : c.faint}`}>
+                <p className="text-sm font-semibold leading-tight text-brand-900">{user?.email}</p>
+                <p className={`text-xs ${isPro ? 'font-semibold text-profit' : 'text-brand-900/50'}`}>
                   {isPro ? 'Plan Pro · de por vida' : 'Plan gratuito'}
                 </p>
               </div>
-              <button onClick={() => setSettingsOpen(!settingsOpen)} className={`ml-1 rounded-lg p-2 transition ${c.navIdle}`} aria-label="Ajustes">
+              <button onClick={() => setSettingsOpen(!settingsOpen)} className="ml-1 rounded-md p-2 text-brand-900/60 transition hover:bg-paper hover:text-brand-900" aria-label="Ajustes">
                 <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path
                     strokeLinecap="round"
@@ -551,45 +582,26 @@ export default function DashboardPage() {
               {settingsOpen && (
                 <>
                   <div className="fixed inset-0 z-10" onClick={() => setSettingsOpen(false)} />
-                  <div className={`absolute left-0 top-12 z-20 w-64 rounded-xl border p-2 shadow-2xl ${c.card}`}>
-                    <div className={`px-3 py-2 text-xs font-semibold uppercase tracking-wider ${c.faint}`}>Ajustes</div>
+                  <div className="absolute left-0 top-12 z-20 w-64 rounded-lg border border-brand-900/10 bg-white p-2 shadow-2xl shadow-brand-900/10">
+                    <div className="px-3 py-2 text-xs font-bold uppercase tracking-widest text-brand-900/40">Ajustes</div>
 
-                    <div className="flex items-center justify-between rounded-lg px-3 py-2.5">
-                      <span className="text-sm font-medium">Modo oscuro</span>
-                      <button
-                        onClick={() => {
-                          const t = dark ? 'light' : 'dark';
-                          setTheme(t);
-                          localStorage.setItem('fs-theme', t);
-                        }}
-                        className={`relative h-6 w-11 rounded-full transition ${dark ? 'bg-brand-500' : 'bg-slate-300'}`}
-                        aria-label="Cambiar tema"
-                      >
-                        <span
-                          className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all ${
-                            dark ? 'left-[22px]' : 'left-0.5'
-                          }`}
-                        />
-                      </button>
-                    </div>
-
-                    <div className={`mx-3 mb-1 rounded-lg border px-3 py-2 ${dark ? 'border-white/10 bg-ink-800/50' : 'border-slate-200 bg-slate-50'}`}>
-                      <p className={`text-xs ${c.faint}`}>Tu licencia</p>
-                      <p className={`text-sm font-bold ${isPro ? 'text-accent-500' : ''}`}>
+                    <div className="mx-3 mb-1 rounded-md border border-brand-900/10 bg-paper px-3 py-2">
+                      <p className="text-xs text-brand-900/50">Tu licencia</p>
+                      <p className={`text-sm font-bold ${isPro ? 'text-profit' : 'text-brand-900'}`}>
                         {isPro ? 'Pro · de por vida' : 'Gratuita'}
                       </p>
                     </div>
 
-                    <Link href="/pricing" onClick={() => setSettingsOpen(false)} className={`block rounded-lg px-3 py-2.5 text-sm font-medium transition ${c.navIdle}`}>
+                    <Link href="/pricing" onClick={() => setSettingsOpen(false)} className="block rounded-md px-3 py-2.5 text-sm font-medium text-text-secondary transition hover:bg-paper hover:text-brand-900">
                       Plan y suscripción
                     </Link>
-                    <Link href="/" onClick={() => setSettingsOpen(false)} className={`block rounded-lg px-3 py-2.5 text-sm font-medium transition ${c.navIdle}`}>
+                    <Link href="/" onClick={() => setSettingsOpen(false)} className="block rounded-md px-3 py-2.5 text-sm font-medium text-text-secondary transition hover:bg-paper hover:text-brand-900">
                       Ir a la web
                     </Link>
-                    <div className={`my-1 h-px ${dark ? 'bg-white/10' : 'bg-slate-200'}`} />
+                    <div className="my-1 h-px bg-brand-900/10" />
                     <button
                       onClick={handleSignOut}
-                      className="block w-full rounded-lg px-3 py-2.5 text-left text-sm font-medium text-red-500 transition hover:bg-red-500/10"
+                      className="block w-full rounded-md px-3 py-2.5 text-left text-sm font-medium text-expense transition hover:bg-expense/5"
                     >
                       Cerrar sesión
                     </button>
@@ -599,7 +611,7 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          <button onClick={() => setShowForm(!showForm)} className="btn-primary">
+          <button onClick={() => setShowForm(!showForm)} className="rounded-md bg-brand-900 px-5 py-2.5 text-sm font-semibold text-paper transition hover:bg-brand-800">
             {showForm ? 'Cerrar' : '+ Añadir'}
           </button>
         </div>
@@ -608,19 +620,19 @@ export default function DashboardPage() {
       {/* MAIN */}
       <main className="px-4 py-6 sm:px-6 sm:py-8">
         {justUpgraded && (
-          <div className="mb-6 flex items-center justify-between rounded-xl border border-accent-500/30 bg-accent-500/10 p-4">
+          <div className="mb-6 flex items-center justify-between rounded-lg border border-profit/30 bg-profit/5 p-4">
             <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-accent-500/20">
-                <svg className="h-5 w-5 text-accent-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-profit/20">
+                <svg className="h-5 w-5 text-profit" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                 </svg>
               </div>
               <div>
-                <p className="text-sm font-bold text-accent-500">¡Pago completado!</p>
-                <p className={`text-xs ${c.sub}`}>Ya tienes Flipscale Pro para siempre. Gracias por confiar en nosotros.</p>
+                <p className="text-sm font-bold text-profit">¡Pago completado!</p>
+                <p className="text-xs text-text-secondary">Ya tienes Flipscale Pro para siempre. Gracias por confiar en nosotros.</p>
               </div>
             </div>
-            <button onClick={() => setJustUpgraded(false)} className={`rounded-lg p-2 transition ${c.navIdle}`} aria-label="Cerrar aviso">
+            <button onClick={() => setJustUpgraded(false)} className="rounded-md p-2 text-brand-900/60 transition hover:bg-paper hover:text-brand-900" aria-label="Cerrar aviso">
               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
               </svg>
@@ -629,56 +641,56 @@ export default function DashboardPage() {
         )}
 
         {showForm && (
-          <form onSubmit={handleSubmit} className={`mb-6 rounded-xl border p-4 sm:p-6 ${c.card}`}>
+          <form onSubmit={handleSubmit} className="mb-6 rounded-lg border border-brand-900/10 bg-white p-4 sm:p-6">
             <div className="grid gap-4 md:grid-cols-5">
               <div>
-                <label className={`mb-1.5 block text-xs font-medium ${c.sub}`}>Tipo</label>
+                <label className="mb-1.5 block text-xs font-medium text-text-secondary">Tipo</label>
                 <select
                   value={formType}
                   onChange={(e) => {
                     setFormType(e.target.value);
                     setFormCategory(CATEGORIES[e.target.value][0]);
                   }}
-                  className={`w-full rounded-lg border px-3 py-2 text-sm ${c.input}`}
+                  className="w-full rounded-md border border-brand-900/15 bg-white px-3 py-2 text-sm text-brand-900 outline-none transition focus:border-brand-900 focus:ring-2 focus:ring-brand-900/10"
                 >
                   <option value="ingreso">Ingreso</option>
                   <option value="gasto">Gasto</option>
                 </select>
               </div>
               <div>
-                <label className={`mb-1.5 block text-xs font-medium ${c.sub}`}>Plataforma</label>
+                <label className="mb-1.5 block text-xs font-medium text-text-secondary">Plataforma</label>
                 <select
                   value={formCategory}
                   onChange={(e) => setFormCategory(e.target.value)}
-                  className={`w-full rounded-lg border px-3 py-2 text-sm capitalize ${c.input}`}
+                  className="w-full rounded-md border border-brand-900/15 bg-white px-3 py-2 text-sm capitalize text-brand-900 outline-none transition focus:border-brand-900 focus:ring-2 focus:ring-brand-900/10"
                 >
                   {CATEGORIES[formType].map((cat) => (
                     <option key={cat} value={cat}>
-                      {(PLATFORMS[cat] || PLATFORMS.otra).label}
+                      {(PLATFORM[cat] || PLATFORM.otra).label}
                     </option>
                   ))}
                 </select>
               </div>
               <div>
-                <label className={`mb-1.5 block text-xs font-medium ${c.sub}`}>Importe (€)</label>
+                <label className="mb-1.5 block text-xs font-medium text-text-secondary">Importe (€)</label>
                 <input
                   value={formAmount}
                   onChange={(e) => setFormAmount(e.target.value)}
                   placeholder="4,99"
-                  className={`w-full rounded-lg border px-3 py-2 text-sm ${c.input}`}
+                  className="w-full rounded-md border border-brand-900/15 bg-white px-3 py-2 text-sm text-brand-900 outline-none transition placeholder:text-brand-900/30 focus:border-brand-900 focus:ring-2 focus:ring-brand-900/10"
                 />
               </div>
               <div>
-                <label className={`mb-1.5 block text-xs font-medium ${c.sub}`}>Nota</label>
+                <label className="mb-1.5 block text-xs font-medium text-text-secondary">Nota</label>
                 <input
                   value={formNote}
                   onChange={(e) => setFormNote(e.target.value)}
                   placeholder="opcional"
-                  className={`w-full rounded-lg border px-3 py-2 text-sm ${c.input}`}
+                  className="w-full rounded-md border border-brand-900/15 bg-white px-3 py-2 text-sm text-brand-900 outline-none transition placeholder:text-brand-900/30 focus:border-brand-900 focus:ring-2 focus:ring-brand-900/10"
                 />
               </div>
               <div className="flex items-end">
-                <button type="submit" disabled={saving} className="btn-primary w-full disabled:opacity-60">
+                <button type="submit" disabled={saving} className="w-full rounded-md bg-brand-900 px-5 py-2.5 text-sm font-semibold text-paper transition hover:bg-brand-800 disabled:opacity-60">
                   {saving ? 'Guardando…' : 'Guardar'}
                 </button>
               </div>
@@ -689,26 +701,24 @@ export default function DashboardPage() {
         {/* RESUMEN */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 className="font-display text-2xl font-bold">Tu resumen</h2>
-            <p className={`mt-1 flex items-center gap-2 text-xs ${c.faint}`}>
+            <h2 className="font-serif text-3xl tracking-tight text-brand-900 md:text-4xl">Tu resumen</h2>
+            <p className="mt-1 flex items-center gap-2 text-xs text-brand-900/50">
               <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-500" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-profit opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-profit" />
               </span>
               Actualizado en tiempo real · {periodLabel}
             </p>
           </div>
-          <div className={`flex gap-1 rounded-lg p-1 ${dark ? 'bg-ink-800' : 'bg-slate-100'}`}>
+          <div className="flex gap-1 rounded-md bg-paper p-1">
             {['day', 'week', 'month', 'year'].map((p) => (
               <button
                 key={p}
                 onClick={() => setPeriod(p)}
-                className={`rounded-md px-3 sm:px-4 py-1.5 text-xs font-semibold transition ${
+                className={`rounded-[4px] px-3 sm:px-4 py-1.5 text-xs font-semibold transition ${
                   period === p
-                    ? dark
-                      ? 'bg-ink-950 text-white shadow'
-                      : 'bg-white text-ink-950 shadow-sm'
-                    : c.sub
+                    ? 'bg-white text-brand-900 shadow-sm'
+                    : 'text-text-secondary hover:text-brand-900'
                 }`}
               >
                 {p === 'day' ? 'Día' : p === 'week' ? 'Semana' : p === 'month' ? 'Mes' : 'Año'}
@@ -717,112 +727,94 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        {/* TARJETAS CON SPARKLINES */}
+        {/* KPIs */}
         <div className="mb-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          <MetricCard
+          <StatCard
             id="beneficio"
             title="Beneficio"
             value={fmt(kpis.beneficio)}
-            color={kpis.beneficio >= 0 ? '#14B8A6' : '#ef4444'}
+            color={kpis.beneficio >= 0 ? CHART.profit : CHART.expense}
             data={chartData.series}
             dataKey="beneficio"
-            dark={dark}
-            sub="Acumulado del periodo"
           />
-          <MetricCard
+          <StatCard
             id="ingresos"
             title="Ingresos"
             value={fmt(kpis.ingresos)}
-            color="#2DD4BF"
+            color={CHART.revenue}
             data={chartData.series}
             dataKey="ingresos"
-            dark={dark}
-            sub="Por intervalo"
           />
-          <MetricCard
+          <StatCard
             id="gastos"
             title="Gastos"
             value={fmt(kpis.gastos)}
-            color="#ef4444"
+            color={CHART.expense}
             data={chartData.series}
             dataKey="gastos"
-            dark={dark}
-            sub="Por intervalo"
           />
-          <MetricCard
+          <StatCard
             id="margen"
             title="Margen"
             value={kpis.margen.toFixed(1) + '%'}
-            color="#F59E0B"
+            color={CHART.orders}
             data={chartData.series}
             dataKey="margen"
-            dark={dark}
-            sub="Beneficio / ingresos"
           />
-          <MetricCard
+          <StatCard
             id="ticket"
             title="Ticket medio"
             value={fmt(kpis.ticketMedio)}
-            color="#8b5cf6"
+            color={CHART.orders}
             data={chartData.series}
             dataKey="ticket"
-            dark={dark}
-            sub="Por venta"
           />
-          <MetricCard
+          <StatCard
             id="movimientos"
             title="Movimientos"
             value={String(kpis.transacciones)}
-            color="#09B1BA"
+            color={CHART.orders}
             data={chartData.series}
             dataKey="count"
-            dark={dark}
-            sub="Por intervalo"
           />
         </div>
 
         {/* GRÁFICO GRANDE */}
-        <div className={`mb-8 rounded-xl border p-4 sm:p-6 ${c.card}`}>
+        <div className="mb-8 rounded-lg border border-brand-900/10 bg-white p-4 sm:p-6">
           <div className="mb-4 flex items-center justify-between">
-            <h3 className="font-display text-lg font-semibold">Actividad por plataforma</h3>
-            <span className={`text-xs ${c.faint}`}>{periodLabel}</span>
+            <h3 className="font-serif text-xl tracking-tight text-brand-900 md:text-2xl">Actividad por plataforma</h3>
+            <span className="text-xs text-brand-900/40">{periodLabel}</span>
           </div>
           <div className="h-72 sm:h-80">
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={chartData.flow}>
+              <AreaChart data={chartData.flow} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
                 <defs>
-                  {chartData.platforms.map((p) => (
-                    <linearGradient key={p} id={`big-${p}`} x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor={(PLATFORMS[p] || PLATFORMS.otra).color} stopOpacity={0.25} />
-                      <stop offset="100%" stopColor={(PLATFORMS[p] || PLATFORMS.otra).color} stopOpacity={0} />
-                    </linearGradient>
-                  ))}
+                  {chartData.platforms.map((p) => {
+                    const color = (PLATFORM[p] || PLATFORM.otra).color;
+                    return (
+                      <linearGradient key={p} id={`big-${p}`} x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor={color} stopOpacity="0.2" />
+                        <stop offset="100%" stopColor={color} stopOpacity="0" />
+                      </linearGradient>
+                    );
+                  })}
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke={gridColor} />
-                <XAxis dataKey="date" stroke={axisColor} style={{ fontSize: '11px' }} minTickGap={32} tickLine={false} axisLine={false} />
-                <YAxis stroke={axisColor} style={{ fontSize: '11px' }} tickFormatter={fmtShort} tickLine={false} axisLine={false} width={50} />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: dark ? '#0f1a2e' : '#fff',
-                    border: `1px solid ${dark ? 'rgba(255,255,255,0.1)' : '#e2e8f0'}`,
-                    borderRadius: '8px',
-                    fontSize: '12px',
-                    color: dark ? '#fff' : '#0B1220',
-                  }}
-                  formatter={(value) => fmt(Number(value))}
-                />
+                <CartesianGrid stroke={CHART.grid} strokeOpacity="0.06" vertical={false} />
+                <XAxis dataKey="date" tick={{ fill: CHART.axis, fontSize: 11 }} axisLine={false} tickLine={false} minTickGap={32} />
+                <YAxis tick={{ fill: CHART.axis, fontSize: 11 }} axisLine={false} tickLine={false} width={56} tickFormatter={fmtShort} />
+                <Tooltip content={<ChartTooltip />} cursor={{ stroke: CHART.grid, strokeOpacity: 0.2 }} />
                 <Legend wrapperStyle={{ fontSize: '12px' }} />
                 {chartData.platforms.map((p) => (
                   <Area
                     key={p}
                     type="monotone"
                     dataKey={p}
-                    name={(PLATFORMS[p] || PLATFORMS.otra).label}
-                    stroke={(PLATFORMS[p] || PLATFORMS.otra).color}
-                    strokeWidth={2.5}
+                    name={(PLATFORM[p] || PLATFORM.otra).label}
+                    stroke={(PLATFORM[p] || PLATFORM.otra).color}
+                    strokeWidth="2"
                     fill={`url(#big-${p})`}
                     dot={false}
-                    activeDot={{ r: 5 }}
+                    activeDot={{ r: 4, strokeWidth: 2, stroke: '#fff' }}
                   />
                 ))}
               </AreaChart>
@@ -832,25 +824,25 @@ export default function DashboardPage() {
 
         {/* DESGLOSES */}
         <div className="grid gap-6 lg:grid-cols-2">
-          <div className={`rounded-xl border p-4 sm:p-6 ${c.card}`}>
-            <h3 className="mb-4 font-display text-lg font-semibold">Rendimiento por plataforma</h3>
+          <div className="rounded-lg border border-brand-900/10 bg-white p-4 sm:p-6">
+            <h3 className="mb-4 font-serif text-xl tracking-tight text-brand-900 md:text-2xl">Rendimiento por plataforma</h3>
             <div className="space-y-5">
               {platformBreakdown.map((p) => (
                 <div key={p.name}>
                   <div className="mb-2 flex items-center justify-between text-sm">
                     <div className="flex items-center gap-2">
                       <PlatformIcon name={p.name} />
-                      <span className="font-medium capitalize">{p.name}</span>
-                      <span className={`text-xs ${c.faint}`}>{p.count} mov.</span>
+                      <span className="font-medium capitalize text-brand-900">{p.name}</span>
+                      <span className="text-xs text-brand-900/40">{p.count} mov.</span>
                     </div>
-                    <span className={`font-semibold ${p.beneficio >= 0 ? 'text-brand-500' : 'text-red-500'}`}>
+                    <span className={`font-mono-nums font-bold ${p.beneficio >= 0 ? 'text-profit' : 'text-expense'}`}>
                       {fmt(p.beneficio)}
                     </span>
                   </div>
                   <div className="space-y-1.5">
                     <div className="flex items-center gap-2 text-xs">
-                      <span className={`w-14 ${c.sub}`}>Ingresos</span>
-                      <div className={`h-1.5 flex-1 rounded-full ${dark ? 'bg-white/5' : 'bg-slate-100'}`}>
+                      <span className="w-14 text-text-secondary">Ingresos</span>
+                      <div className="h-1.5 flex-1 rounded-full bg-paper">
                         <div
                           className="h-1.5 rounded-full"
                           style={{
@@ -859,47 +851,38 @@ export default function DashboardPage() {
                           }}
                         />
                       </div>
-                      <span className={`w-20 text-right ${c.sub}`}>{fmt(p.ingresos)}</span>
+                      <span className="w-20 text-right font-mono-nums text-text-secondary">{fmt(p.ingresos)}</span>
                     </div>
                     <div className="flex items-center gap-2 text-xs">
-                      <span className={`w-14 ${c.sub}`}>Gastos</span>
-                      <div className={`h-1.5 flex-1 rounded-full ${dark ? 'bg-white/5' : 'bg-slate-100'}`}>
+                      <span className="w-14 text-text-secondary">Gastos</span>
+                      <div className="h-1.5 flex-1 rounded-full bg-paper">
                         <div
-                          className="h-1.5 rounded-full bg-red-500"
+                          className="h-1.5 rounded-full bg-expense"
                           style={{ width: `${(p.gastos / (p.ingresos + p.gastos || 1)) * 100}%` }}
                         />
                       </div>
-                      <span className={`w-20 text-right ${c.sub}`}>{fmt(p.gastos)}</span>
+                      <span className="w-20 text-right font-mono-nums text-text-secondary">{fmt(p.gastos)}</span>
                     </div>
                   </div>
                 </div>
               ))}
               {platformBreakdown.length === 0 && (
-                <p className={`py-6 text-center text-sm ${c.faint}`}>Sin datos en este periodo</p>
+                <p className="py-6 text-center text-sm text-brand-900/40">Sin datos en este periodo</p>
               )}
             </div>
           </div>
 
-          <div className={`rounded-xl border p-4 sm:p-6 ${c.card}`}>
-            <h3 className="mb-4 font-display text-lg font-semibold">Ingresos vs gastos</h3>
+          <div className="rounded-lg border border-brand-900/10 bg-white p-4 sm:p-6">
+            <h3 className="mb-4 font-serif text-xl tracking-tight text-brand-900 md:text-2xl">Ingresos vs gastos</h3>
             <div className="h-72 sm:h-80">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={platformBreakdown} layout="vertical">
-                  <CartesianGrid strokeDasharray="3 3" stroke={gridColor} />
-                  <XAxis type="number" stroke={axisColor} style={{ fontSize: '11px' }} tickFormatter={fmtShort} />
-                  <YAxis dataKey="name" type="category" stroke={axisColor} style={{ fontSize: '11px' }} width={80} />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: dark ? '#0f1a2e' : '#fff',
-                      border: `1px solid ${dark ? 'rgba(255,255,255,0.1)' : '#e2e8f0'}`,
-                      borderRadius: '8px',
-                      fontSize: '12px',
-                      color: dark ? '#fff' : '#0B1220',
-                    }}
-                    formatter={(value) => fmt(Number(value))}
-                  />
-                  <Bar dataKey="ingresos" name="Ingresos" fill="#14B8A6" radius={[0, 4, 4, 0]} />
-                  <Bar dataKey="gastos" name="Gastos" fill="#ef4444" radius={[0, 4, 4, 0]} />
+                <BarChart data={platformBreakdown} layout="vertical" margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
+                  <CartesianGrid stroke={CHART.grid} strokeOpacity="0.06" horizontal={false} />
+                  <XAxis type="number" tick={{ fill: CHART.axis, fontSize: 11 }} axisLine={false} tickLine={false} tickFormatter={fmtShort} />
+                  <YAxis dataKey="name" type="category" tick={{ fill: CHART.axis, fontSize: 11 }} axisLine={false} tickLine={false} width={80} />
+                  <Tooltip content={<ChartTooltip />} cursor={{ fill: CHART.grid, fillOpacity: 0.04 }} />
+                  <Bar dataKey="ingresos" name="Ingresos" fill={CHART.profit} radius={[0, 4, 4, 0]} />
+                  <Bar dataKey="gastos" name="Gastos" fill={CHART.expense} radius={[0, 4, 4, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -907,43 +890,43 @@ export default function DashboardPage() {
         </div>
 
         {/* TABLA */}
-        <div className={`mt-8 rounded-xl border ${c.card}`}>
-          <div className={`border-b px-4 sm:px-6 py-4 ${c.row}`}>
-            <h3 className="font-display text-lg font-semibold">Transacciones recientes</h3>
+        <div className="mt-8 overflow-hidden rounded-lg border border-brand-900/10 bg-white">
+          <div className="border-b border-brand-900/10 px-4 py-4 sm:px-6">
+            <h3 className="font-serif text-xl tracking-tight text-brand-900 md:text-2xl">Transacciones recientes</h3>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className={`border-b text-left ${c.row} ${c.sub}`}>
-                  <th className="px-4 sm:px-6 py-3 font-medium">Tipo</th>
-                  <th className="px-4 sm:px-6 py-3 font-medium">Plataforma</th>
-                  <th className="px-4 sm:px-6 py-3 font-medium">Nota</th>
-                  <th className="px-4 sm:px-6 py-3 font-medium">Fecha</th>
-                  <th className="px-4 sm:px-6 py-3 text-right font-medium">Importe</th>
+                <tr className="border-b border-brand-900/10 text-left text-xs font-bold uppercase tracking-widest text-brand-900/40">
+                  <th className="px-4 py-3 font-medium sm:px-6">Tipo</th>
+                  <th className="px-4 py-3 font-medium sm:px-6">Plataforma</th>
+                  <th className="px-4 py-3 font-medium sm:px-6">Nota</th>
+                  <th className="px-4 py-3 font-medium sm:px-6">Fecha</th>
+                  <th className="px-4 py-3 text-right font-medium sm:px-6">Importe</th>
                 </tr>
               </thead>
               <tbody>
                 {transactions.slice(0, 20).map((t) => (
-                  <tr key={t.id} className={`border-b last:border-0 ${c.rowSoft}`}>
-                    <td className="px-4 sm:px-6 py-3">
+                  <tr key={t.id} className="border-b border-brand-900/5 last:border-0 transition hover:bg-paper">
+                    <td className="px-4 py-3 sm:px-6">
                       <span
-                        className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold ${
-                          t.type === 'ingreso' ? 'bg-brand-500/10 text-brand-500' : 'bg-red-500/10 text-red-500'
+                        className={`inline-flex items-center gap-1 rounded px-2 py-1 text-xs font-semibold ${
+                          t.type === 'ingreso' ? 'bg-profit/10 text-profit' : 'bg-expense/10 text-expense'
                         }`}
                       >
                         <ArrowIcon up={t.type === 'ingreso'} />
                         {t.type === 'ingreso' ? 'Ingreso' : 'Gasto'}
                       </span>
                     </td>
-                    <td className="px-4 sm:px-6 py-3">
+                    <td className="px-4 py-3 sm:px-6">
                       <span className="flex items-center gap-2">
                         <PlatformIcon name={String(t.category).toLowerCase()} size={20} />
-                        <span className="capitalize">{t.category}</span>
+                        <span className="capitalize text-brand-900">{t.category}</span>
                       </span>
                     </td>
-                    <td className={`px-4 sm:px-6 py-3 ${c.sub}`}>{t.note || '—'}</td>
-                    <td className={`px-4 sm:px-6 py-3 ${c.sub}`}>{new Date(t.created_at).toLocaleDateString('es-ES')}</td>
-                    <td className={`px-4 sm:px-6 py-3 text-right font-semibold ${t.type === 'ingreso' ? 'text-brand-500' : 'text-red-500'}`}>
+                    <td className="px-4 py-3 text-text-secondary sm:px-6">{t.note || '—'}</td>
+                    <td className="px-4 py-3 text-text-secondary sm:px-6">{new Date(t.created_at).toLocaleDateString('es-ES')}</td>
+                    <td className={`px-4 py-3 text-right font-mono-nums font-bold sm:px-6 ${t.type === 'ingreso' ? 'text-profit' : 'text-expense'}`}>
                       {t.type === 'ingreso' ? '+' : '-'}
                       {fmt(Number(t.amount))}
                     </td>
