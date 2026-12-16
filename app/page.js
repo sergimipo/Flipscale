@@ -614,8 +614,6 @@ export default function DashboardPage() {
                 <BarChart data={platformBreakdown} layout="vertical" margin={{ top: 8, right: 16, left: 0, bottom: 0 }}>
                   <CartesianGrid stroke={CHART.grid} strokeOpacity="0.06" horizontal={false} />
                   <XAxis type="number" tick={{ fill: CHART.axis, fontSize: 11 }} axisLine={false} tickLine={false} tickFormatter={moneyShort} />
-
-                                    <YAxis dataKey="label" type="category" tick={{ fill: CHART.axis, fontSize: 11 }} axisLine={false} tickLine={false} width={80} />tip />} cursor={{ fill: CHART.grid, fillOpacity: 0.04 }} />
                   <Legend wrapperStyle={{ fontSize: '12px' }} />
                   <Bar dataKey="ingresos" name="Ingresos" fill={CHART.revenue} radius={[0, 4, 4, 0]} maxBarSize={18} />
                   <Bar dataKey="gastos" name="Gastos" fill={CHART.expense} radius={[0, 4, 4, 0]} maxBarSize={18} />
