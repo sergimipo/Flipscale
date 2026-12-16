@@ -149,6 +149,16 @@ const KPI_CONFIG = {
   movimientos: { title: 'Movimientos',   color: CHART.orders,  dataKey: 'count',     suffix: '',  formula: 'Total de transacciones registradas.' },
 };
 
+/* ═══════════════ MODAL DE DETALLE ═══════════════ */
+const KPI_CONFIG = {
+  beneficio:   { title: 'Beneficio',    color: CHART.profit,  dataKey: 'beneficio', suffix: '€', formula: 'Ingresos − Gastos del período.' },
+  ingresos:    { title: 'Ingresos',     color: CHART.revenue, dataKey: 'ingresos',  suffix: '€', formula: 'Suma de todas las ventas registradas.' },
+  gastos:      { title: 'Gastos',       color: CHART.expense, dataKey: 'gastos',    suffix: '€', formula: 'Suma de todos los costos registrados.' },
+  margen:      { title: 'Margen',       color: CHART.orders,  dataKey: 'margen',    suffix: '%', formula: 'Beneficio ÷ Ingresos × 100.' },
+  ticket:      { title: 'Ticket medio', color: CHART.orders,  dataKey: 'ticket',    suffix: '€', formula: 'Ingresos ÷ número de ventas.' },
+  movimientos: { title: 'Movimientos',  color: CHART.orders,  dataKey: 'count',     suffix: '',  formula: 'Total de transacciones registradas.' },
+};
+
 function KpiModal({ kpi, onClose, series, breakdown, transactions }) {
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && onClose();
@@ -159,44 +169,35 @@ function KpiModal({ kpi, onClose, series, breakdown, transactions }) {
 
   if (!kpi) return null;
   const cfg = KPI_CONFIG[kpi];
-  const total = kpi === 'movimientos'
-    ? transactions.length
-    : kpi === 'margen'
-      ? (breakdown.reduce((s, p) => s + p.ingresos, 0) > 0 ? (breakdown.reduce((s, p) => s + (p.ingresos - p.gastos), 0) / breakdown.reduce((s, p) => s + p.ingresos, 0)) * 100 : 0)
-      : kpi === 'ticket'
-        ? (breakdown.reduce((s, p) => s + p.ventas, 0) > 0 ? breakdown.reduce((s, p) => s + p.ingresos, 0) / breakdown.reduce((s, p) => s + p.ventas, 0) : 0)
-        : kpi === 'ingresos' ? breakdown.reduce((s, p) => s + p.ingresos, 0)
-        : kpi === 'gastos' ? breakdown.reduce((s, p) => s + p.gastos, 0)
-        : breakdown.reduce((s, p) => s + (p.ingresos - p.gastos), 0);
 
-  const rows = breakdown.map((p) => {
-    let value;
-    if (kpi === 'ingresos') value = p.ingresos;
-    else if (kpi === 'gastos') value = p.gastos;
-    else if (kpi === 'beneficio') value = p.ingresos - p.gastos;
-    else if (kpi === 'margen') value = p.ingresos > 0 ? ((p.ingresos - p.gastos) / p.ingresos) * 100 : 0;
-    else if (kpi === 'ticket') value = p.ventas > 0 ? p.ingresos / p.ventas : 0;
-    else value = p.ventas + p.compras;
-    return { ...p, value };
-  }).sort((a, b) => Math.abs(b.value) - Math.abs(a.value));
-  const maxAbs = Math.max(...rows.map((r) => Math.abs(r.value)), 1);
+  const totalIngresos = breakdown.reduce((s, p) => s + p.ingresos, 0);
+  const totalGastos = breakdown.reduce((s, p) => s + p.gastos, 0);
+  const totalVentas = breakdown.reduce((s, p) => s + p.ventas, 0);
+  const totalBeneficio = totalIngresos - totalGastos;
 
-  const relevantTx = kpi === 'ingresos' || kpi === 'ticket'
-    ? transactions.filter((t) => t.type === 'ingreso')
-    : kpi === 'gastos'
-      ? transactions.filter((t) => t.type === 'gasto')
-      : transactions;
+  const total =
+    kpi === 'movimientos' ? transactions.length
+    : kpi === 'margen' ? (totalIngresos > 0 ? (totalBeneficio / totalIngresos) * 100 : 0)
+    : kpi === 'ticket' ? (totalVentas > 0 ? totalIngresos / totalVentas : 0)
+    : kpi === 'ingresos' ? totalIngresos
+    : kpi === 'gastos' ? totalGastos
+    : totalBeneficio;
 
   const fmtVal = (v) => cfg.suffix === '%' ? pct(v) : cfg.suffix === '' ? String(Math.round(v)) : money(v);
+
+  const relevantTx =
+    kpi === 'ingresos' || kpi === 'ticket' ? transactions.filter((t) => t.type === 'ingreso')
+    : kpi === 'gastos' ? transactions.filter((t) => t.type === 'gasto')
+    : transactions;
 
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-brand-900/40 p-4 backdrop-blur-sm" onClick={onClose}>
       <div
-        className="relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border border-brand-900/10 bg-paper shadow-2xl"
+        className="flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-brand-900/10 bg-paper shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-start justify-between border-b border-brand-900/10 bg-white px-8 py-6">
+        <div className="flex shrink-0 items-start justify-between border-b border-brand-900/10 bg-white px-8 py-6">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-widest text-text-secondary">{cfg.title}</p>
             <p className="font-mono-nums mt-1 font-serif text-5xl font-bold md:text-6xl" style={{ color: cfg.color }}>{fmtVal(total)}</p>
@@ -209,66 +210,39 @@ function KpiModal({ kpi, onClose, series, breakdown, transactions }) {
           </button>
         </div>
 
-        {/* Body */}
-        <div className="grid flex-1 grid-cols-1 gap-6 overflow-y-auto p-8 lg:grid-cols-2">
-          {/* Gráfico */}
-          <div className="rounded-lg border border-brand-900/10 bg-white p-5">
-            <p className="mb-4 text-[11px] font-bold uppercase tracking-widest text-text-secondary">Evolución</p>
-            <div className="h-56">
-              <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={series} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
-                  <defs>
-                    <linearGradient id={`modal-${kpi}`} x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor={cfg.color} stopOpacity="0.2" />
-                      <stop offset="100%" stopColor={cfg.color} stopOpacity="0" />
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid stroke={CHART.grid} strokeOpacity="0.06" vertical={false} />
-                  <XAxis dataKey="date" tick={{ fill: CHART.axis, fontSize: 10 }} axisLine={false} tickLine={false} minTickGap={28} />
-                  <YAxis tick={{ fill: CHART.axis, fontSize: 10 }} axisLine={false} tickLine={false} width={48}
-                    tickFormatter={(v) => cfg.suffix === '%' ? v.toFixed(0) + '%' : cfg.suffix === '' ? v : moneyShort(v)} />
-                  <Tooltip content={<ChartTooltip suffix={cfg.suffix} />} cursor={{ stroke: CHART.grid, strokeOpacity: 0.2 }} />
-                  <Area type="monotone" dataKey={cfg.dataKey} name={cfg.title} stroke={cfg.color} strokeWidth="2"
-                    fill={`url(#modal-${kpi})`} dot={false} activeDot={{ r: 4, strokeWidth: 2, stroke: '#fff' }} />
-                </AreaChart>
-              </ResponsiveContainer>
-            </div>
-          </div>
-
-          {/* Desglose por plataforma */}
-          <div className="rounded-lg border border-brand-900/10 bg-white p-5">
-            <p className="mb-4 text-[11px] font-bold uppercase tracking-widest text-text-secondary">Por plataforma</p>
-            {rows.length === 0 ? (
-              <p className="py-8 text-center text-sm text-brand-900/40">Sin datos en este período</p>
-            ) : (
-              <div className="space-y-4">
-                {rows.map((r) => (
-                  <div key={r.name}>
-                    <div className="mb-1.5 flex items-center justify-between text-sm">
-                      <span className="flex items-center gap-2 capitalize text-brand-900">
-                        <PlatformIcon name={r.name} size={18} /> {r.name}
-                      </span>
-                      <span className="font-mono-nums font-bold" style={{ color: cfg.color }}>{fmtVal(r.value)}</span>
-                    </div>
-                    <div className="h-1.5 overflow-hidden rounded-full bg-paper">
-                      <div className="h-full rounded-full transition-all" style={{ width: `${(Math.abs(r.value) / maxAbs) * 100}%`, backgroundColor: cfg.color }} />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
+        {/* Gráfico de evolución (siempre visible, sin scroll) */}
+        <div className="shrink-0 px-8 py-6">
+          <p className="mb-4 text-[11px] font-bold uppercase tracking-widest text-text-secondary">Evolución</p>
+          <div className="h-56 w-full rounded-lg border border-brand-900/10 bg-white p-4">
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart data={series} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
+                <defs>
+                  <linearGradient id={`modal-${kpi}`} x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor={cfg.color} stopOpacity="0.2" />
+                    <stop offset="100%" stopColor={cfg.color} stopOpacity="0" />
+                  </linearGradient>
+                </defs>
+                <CartesianGrid stroke={CHART.grid} strokeOpacity="0.06" vertical={false} />
+                <XAxis dataKey="date" tick={{ fill: CHART.axis, fontSize: 10 }} axisLine={false} tickLine={false} minTickGap={28} />
+                <YAxis tick={{ fill: CHART.axis, fontSize: 10 }} axisLine={false} tickLine={false} width={48}
+                  tickFormatter={(v) => cfg.suffix === '%' ? v.toFixed(0) + '%' : cfg.suffix === '' ? v : moneyShort(v)} />
+                <Tooltip content={<ChartTooltip suffix={cfg.suffix} />} cursor={{ stroke: CHART.grid, strokeOpacity: 0.2 }} />
+                <Area type="monotone" dataKey={cfg.dataKey} name={cfg.title} stroke={cfg.color} strokeWidth="2"
+                  fill={`url(#modal-${kpi})`} dot={false} activeDot={{ r: 4, strokeWidth: 2, stroke: '#fff' }} />
+              </AreaChart>
+            </ResponsiveContainer>
           </div>
         </div>
 
-        {/* Transacciones */}
-        <div className="border-t border-brand-900/10 bg-white">
+        {/* Transacciones (única zona con scroll interno) */}
+        <div className="min-h-0 flex-1 border-t border-brand-900/10 bg-white">
           <p className="px-8 pt-5 text-[11px] font-bold uppercase tracking-widest text-text-secondary">Transacciones que lo componen</p>
-          <div className="max-h-48 overflow-y-auto px-8 py-4">
+          <div className="max-h-56 overflow-y-auto px-8 py-4">
             {relevantTx.length === 0 ? (
               <p className="py-4 text-center text-sm text-brand-900/40">Sin transacciones</p>
             ) : (
               <ul className="divide-y divide-brand-900/5">
-                {relevantTx.slice(0, 15).map((t) => (
+                {relevantTx.map((t) => (
                   <li key={t.id} className="flex items-center justify-between py-2.5 text-sm">
                     <span className="flex items-center gap-3">
                       <span className={`flex h-6 w-6 items-center justify-center rounded ${t.type === 'ingreso' ? 'bg-profit/10 text-profit' : 'bg-expense/10 text-expense'}`}>
