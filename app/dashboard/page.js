@@ -149,15 +149,6 @@ const KPI_CONFIG = {
   movimientos: { title: 'Movimientos',   color: CHART.orders,  dataKey: 'count',     suffix: '',  formula: 'Total de transacciones registradas.' },
 };
 
-/* ═══════════════ MODAL DE DETALLE ═══════════════ */
-const KPI_CONFIG = {
-  beneficio:   { title: 'Beneficio',    color: CHART.profit,  dataKey: 'beneficio', suffix: '€', formula: 'Ingresos − Gastos del período.' },
-  ingresos:    { title: 'Ingresos',     color: CHART.revenue, dataKey: 'ingresos',  suffix: '€', formula: 'Suma de todas las ventas registradas.' },
-  gastos:      { title: 'Gastos',       color: CHART.expense, dataKey: 'gastos',    suffix: '€', formula: 'Suma de todos los costos registrados.' },
-  margen:      { title: 'Margen',       color: CHART.orders,  dataKey: 'margen',    suffix: '%', formula: 'Beneficio ÷ Ingresos × 100.' },
-  ticket:      { title: 'Ticket medio', color: CHART.orders,  dataKey: 'ticket',    suffix: '€', formula: 'Ingresos ÷ número de ventas.' },
-  movimientos: { title: 'Movimientos',  color: CHART.orders,  dataKey: 'count',     suffix: '',  formula: 'Total de transacciones registradas.' },
-};
 
 function KpiModal({ kpi, onClose, series, breakdown, transactions }) {
   useEffect(() => {
