@@ -27,9 +27,8 @@ export default function Landing() {
           <div className="animate-entry-down text-brand-900"><Logo /></div>
           <div className="animate-entry-down" style={{ animationDelay: '100ms' }}>
             <div className="flex items-center gap-8">
-              <Link href="/login" className="text-sm font-medium text-text-secondary hover:text-brand-900 transition">Entrar</Link>
-              <Link href="/register" className="rounded-md bg-brand-900 px-5 py-2.5 text-sm font-semibold text-paper hover:bg-brand-800 transition">Empezar</Link>
-            </div>
+  <Link href="/register" className="rounded-md bg-brand-900 px-5 py-2.5 text-sm font-semibold text-paper hover:bg-brand-800 transition">Empezar</Link>
+</div>
           </div>
         </nav>
       </header>
