@@ -34,6 +34,7 @@ const money = (n) => Number(n || 0).toLocaleString('es-ES', { minimumFractionDig
 const moneyShort = (n) => (Math.abs(n) >= 1000 ? (n / 1000).toFixed(1) + 'k €' : n.toFixed(0) + ' €');
 const pct = (n) => Number(n || 0).toFixed(1) + '%';
 const dateShort = (s) => new Date(s).toLocaleDateString('es-ES', { day: '2-digit', month: 'short' });
+const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : '');
 
 /* ═══════════════ LOGO ═══════════════ */
 function Logo({ className = 'h-7 w-7' }) {
@@ -141,14 +142,13 @@ function StatCard({ title, value, color, data, dataKey, onClick }) {
 
 /* ═══════════════ MODAL DE DETALLE ═══════════════ */
 const KPI_CONFIG = {
-  beneficio:   { title: 'Beneficio',     color: CHART.profit,  dataKey: 'beneficio', suffix: '€', formula: 'Ingresos − Gastos del período.' },
-  ingresos:    { title: 'Ingresos',      color: CHART.revenue, dataKey: 'ingresos',  suffix: '€', formula: 'Suma de todas las ventas registradas.' },
-  gastos:      { title: 'Gastos',        color: CHART.expense, dataKey: 'gastos',    suffix: '€', formula: 'Suma de todos los costos registrados.' },
-  margen:      { title: 'Margen',        color: CHART.orders,  dataKey: 'margen',    suffix: '%', formula: 'Beneficio ÷ Ingresos × 100.' },
-  ticket:      { title: 'Ticket medio',  color: CHART.orders,  dataKey: 'ticket',    suffix: '€', formula: 'Ingresos ÷ número de ventas.' },
-  movimientos: { title: 'Movimientos',   color: CHART.orders,  dataKey: 'count',     suffix: '',  formula: 'Total de transacciones registradas.' },
+  beneficio:   { title: 'Beneficio',    color: CHART.profit,  dataKey: 'beneficio', suffix: '€', formula: 'Ingresos − Gastos del período.' },
+  ingresos:    { title: 'Ingresos',     color: CHART.revenue, dataKey: 'ingresos',  suffix: '€', formula: 'Suma de todas las ventas registradas.' },
+  gastos:      { title: 'Gastos',       color: CHART.expense, dataKey: 'gastos',    suffix: '€', formula: 'Suma de todos los costos registrados.' },
+  margen:      { title: 'Margen',       color: CHART.orders,  dataKey: 'margen',    suffix: '%', formula: 'Beneficio ÷ Ingresos × 100.' },
+  ticket:      { title: 'Ticket medio', color: CHART.orders,  dataKey: 'ticket',    suffix: '€', formula: 'Ingresos ÷ número de ventas.' },
+  movimientos: { title: 'Movimientos',  color: CHART.orders,  dataKey: 'count',     suffix: '',  formula: 'Total de transacciones registradas.' },
 };
-
 
 function KpiModal({ kpi, onClose, series, breakdown, transactions }) {
   useEffect(() => {
@@ -187,7 +187,6 @@ function KpiModal({ kpi, onClose, series, breakdown, transactions }) {
         className="flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-brand-900/10 bg-paper shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
         <div className="flex shrink-0 items-start justify-between border-b border-brand-900/10 bg-white px-8 py-6">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-widest text-text-secondary">{cfg.title}</p>
@@ -201,7 +200,6 @@ function KpiModal({ kpi, onClose, series, breakdown, transactions }) {
           </button>
         </div>
 
-        {/* Gráfico de evolución (siempre visible, sin scroll) */}
         <div className="shrink-0 px-8 py-6">
           <p className="mb-4 text-[11px] font-bold uppercase tracking-widest text-text-secondary">Evolución</p>
           <div className="h-56 w-full rounded-lg border border-brand-900/10 bg-white p-4">
@@ -225,7 +223,6 @@ function KpiModal({ kpi, onClose, series, breakdown, transactions }) {
           </div>
         </div>
 
-        {/* Transacciones (única zona con scroll interno) */}
         <div className="min-h-0 flex-1 border-t border-brand-900/10 bg-white">
           <p className="px-8 pt-5 text-[11px] font-bold uppercase tracking-widest text-text-secondary">Transacciones que lo componen</p>
           <div className="max-h-56 overflow-y-auto px-8 py-4">
@@ -239,7 +236,7 @@ function KpiModal({ kpi, onClose, series, breakdown, transactions }) {
                       <span className={`flex h-6 w-6 items-center justify-center rounded ${t.type === 'ingreso' ? 'bg-profit/10 text-profit' : 'bg-expense/10 text-expense'}`}>
                         <ArrowIcon up={t.type === 'ingreso'} className="h-3 w-3" />
                       </span>
-                      <span className="capitalize text-brand-900">{t.category}</span>
+                      <span className="text-brand-900">{cap(t.category)}</span>
                       {t.note && <span className="text-text-secondary">· {t.note}</span>}
                     </span>
                     <span className="flex items-center gap-4">
@@ -406,7 +403,7 @@ export default function DashboardPage() {
       else { map[cat].gastos += Number(t.amount); map[cat].compras++; }
     });
     return Object.entries(map)
-      .map(([name, d]) => ({ name, ...d, beneficio: d.ingresos - d.gastos, color: (PLATFORM[name] || PLATFORM.otra).color }))
+      .map(([name, d]) => ({ name, label: cap(name), ...d, beneficio: d.ingresos - d.gastos, color: (PLATFORM[name] || PLATFORM.otra).color }))
       .sort((a, b) => b.beneficio - a.beneficio);
   }, [filteredTransactions]);
 
@@ -580,7 +577,6 @@ export default function DashboardPage() {
 
         {/* DESGLOSES */}
         <div className="grid gap-6 lg:grid-cols-2">
-          {/* Rendimiento por plataforma (tabla seria) */}
           <div className="rounded-lg border border-brand-900/10 bg-white">
             <div className="border-b border-brand-900/10 px-6 py-4"><h3 className="font-serif text-xl tracking-tight text-brand-900 md:text-2xl">Rendimiento por plataforma</h3></div>
             <div className="overflow-x-auto">
@@ -596,7 +592,7 @@ export default function DashboardPage() {
                 <tbody>
                   {platformBreakdown.map((p) => (
                     <tr key={p.name} className="border-b border-brand-900/5 transition last:border-0 hover:bg-paper">
-                      <td className="px-6 py-3"><span className="flex items-center gap-2.5 capitalize text-brand-900"><PlatformIcon name={p.name} size={18} />{p.name}</span></td>
+                      <td className="px-6 py-3"><span className="flex items-center gap-2.5 text-brand-900"><PlatformIcon name={p.name} size={18} />{p.label}</span></td>
                       <td className="font-mono-nums px-6 py-3 text-right text-text-secondary">{money(p.ingresos)}</td>
                       <td className="font-mono-nums px-6 py-3 text-right text-text-secondary">{money(p.gastos)}</td>
                       <td className={`font-mono-nums px-6 py-3 text-right font-bold ${p.beneficio >= 0 ? 'text-profit' : 'text-expense'}`}>{money(p.beneficio)}</td>
@@ -608,7 +604,6 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          {/* Ingresos vs gastos */}
           <div className="rounded-lg border border-brand-900/10 bg-white p-4 sm:p-6">
             <h3 className="mb-4 font-serif text-xl tracking-tight text-brand-900 md:text-2xl">Ingresos vs gastos</h3>
             <div className="h-72 sm:h-80">
@@ -616,7 +611,7 @@ export default function DashboardPage() {
                 <BarChart data={platformBreakdown} layout="vertical" margin={{ top: 8, right: 16, left: 0, bottom: 0 }}>
                   <CartesianGrid stroke={CHART.grid} strokeOpacity="0.06" horizontal={false} />
                   <XAxis type="number" tick={{ fill: CHART.axis, fontSize: 11 }} axisLine={false} tickLine={false} tickFormatter={moneyShort} />
-                  <YAxis dataKey="name" type="category" tick={{ fill: CHART.axis, fontSize: 11, textTransform: 'capitalize' }} axisLine={false} tickLine={false} width={80} />
+                  <YAxis dataKey="label" type="category" tick={{ fill: CHART.axis, fontSize: 11 }} axisLine={false} tickLine={false} width={80} />
                   <Tooltip content={<ChartTooltip />} cursor={{ fill: CHART.grid, fillOpacity: 0.04 }} />
                   <Legend wrapperStyle={{ fontSize: '12px' }} />
                   <Bar dataKey="ingresos" name="Ingresos" fill={CHART.revenue} radius={[0, 4, 4, 0]} maxBarSize={18} />
@@ -649,7 +644,7 @@ export default function DashboardPage() {
                         <span className="text-brand-900">{t.note || (t.type === 'ingreso' ? 'Venta' : 'Gasto')}</span>
                       </span>
                     </td>
-                    <td className="px-6 py-3"><span className="flex items-center gap-2 capitalize text-text-secondary"><PlatformIcon name={String(t.category).toLowerCase()} size={18} />{t.category}</span></td>
+                    <td className="px-6 py-3"><span className="flex items-center gap-2 text-text-secondary"><PlatformIcon name={String(t.category).toLowerCase()} size={18} />{cap(t.category)}</span></td>
                     <td className="font-mono-nums px-6 py-3 text-text-secondary">{new Date(t.created_at).toLocaleDateString('es-ES')}</td>
                     <td className={`font-mono-nums px-6 py-3 text-right font-bold ${t.type === 'ingreso' ? 'text-profit' : 'text-expense'}`}>{t.type === 'ingreso' ? '+' : '−'}{money(Number(t.amount))}</td>
                   </tr>
