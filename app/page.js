@@ -34,6 +34,7 @@ const money = (n) => Number(n || 0).toLocaleString('es-ES', { minimumFractionDig
 const moneyShort = (n) => (Math.abs(n) >= 1000 ? (n / 1000).toFixed(1) + 'k €' : n.toFixed(0) + ' €');
 const pct = (n) => Number(n || 0).toFixed(1) + '%';
 const dateShort = (s) => new Date(s).toLocaleDateString('es-ES', { day: '2-digit', month: 'short' });
+const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : '');
 
 /* ═══════════════ LOGO ═══════════════ */
 function Logo({ className = 'h-7 w-7' }) {
@@ -238,7 +239,7 @@ function KpiModal({ kpi, onClose, series, breakdown, transactions }) {
                       <span className={`flex h-6 w-6 items-center justify-center rounded ${t.type === 'ingreso' ? 'bg-profit/10 text-profit' : 'bg-expense/10 text-expense'}`}>
                         <ArrowIcon up={t.type === 'ingreso'} className="h-3 w-3" />
                       </span>
-                      <span className="capitalize text-brand-900">{t.category}</span>
+                                            <span className="text-brand-900">{cap(t.category)}</span>
                       {t.note && <span className="text-text-secondary">· {t.note}</span>}
                     </span>
                     <span className="flex items-center gap-4">
@@ -405,7 +406,7 @@ export default function DashboardPage() {
       else { map[cat].gastos += Number(t.amount); map[cat].compras++; }
     });
     return Object.entries(map)
-      .map(([name, d]) => ({ name, ...d, beneficio: d.ingresos - d.gastos, color: (PLATFORM[name] || PLATFORM.otra).color }))
+            .map(([name, d]) => ({ name, label: cap(name), ...d, beneficio: d.ingresos - d.gastos, color: (PLATFORM[name] || PLATFORM.otra).color }))
       .sort((a, b) => b.beneficio - a.beneficio);
   }, [filteredTransactions]);
 
@@ -594,7 +595,7 @@ export default function DashboardPage() {
                 <tbody>
                   {platformBreakdown.map((p) => (
                     <tr key={p.name} className="border-b border-brand-900/5 transition last:border-0 hover:bg-paper">
-                      <td className="px-6 py-3"><span className="flex items-center gap-2.5 capitalize text-brand-900"><PlatformIcon name={p.name} size={18} />{p.name}</span></td>
+                                            <td className="px-6 py-3"><span className="flex items-center gap-2.5 text-brand-900"><PlatformIcon name={p.name} size={18} />{p.label}</span></td>
                       <td className="font-mono-nums px-6 py-3 text-right text-text-secondary">{money(p.ingresos)}</td>
                       <td className="font-mono-nums px-6 py-3 text-right text-text-secondary">{money(p.gastos)}</td>
                       <td className={`font-mono-nums px-6 py-3 text-right font-bold ${p.beneficio >= 0 ? 'text-profit' : 'text-expense'}`}>{money(p.beneficio)}</td>
@@ -613,8 +614,8 @@ export default function DashboardPage() {
                 <BarChart data={platformBreakdown} layout="vertical" margin={{ top: 8, right: 16, left: 0, bottom: 0 }}>
                   <CartesianGrid stroke={CHART.grid} strokeOpacity="0.06" horizontal={false} />
                   <XAxis type="number" tick={{ fill: CHART.axis, fontSize: 11 }} axisLine={false} tickLine={false} tickFormatter={moneyShort} />
-                  <YAxis dataKey="name" type="category" tick={{ fill: CHART.axis, fontSize: 11 }} axisLine={false} tickLine={false} width={80} />
-                  <Tooltip content={<ChartTooltip />} cursor={{ fill: CHART.grid, fillOpacity: 0.04 }} />
+
+                                    <YAxis dataKey="label" type="category" tick={{ fill: CHART.axis, fontSize: 11 }} axisLine={false} tickLine={false} width={80} />tip />} cursor={{ fill: CHART.grid, fillOpacity: 0.04 }} />
                   <Legend wrapperStyle={{ fontSize: '12px' }} />
                   <Bar dataKey="ingresos" name="Ingresos" fill={CHART.revenue} radius={[0, 4, 4, 0]} maxBarSize={18} />
                   <Bar dataKey="gastos" name="Gastos" fill={CHART.expense} radius={[0, 4, 4, 0]} maxBarSize={18} />
@@ -646,7 +647,7 @@ export default function DashboardPage() {
                         <span className="text-brand-900">{t.note || (t.type === 'ingreso' ? 'Venta' : 'Gasto')}</span>
                       </span>
                     </td>
-                    <td className="px-6 py-3"><span className="flex items-center gap-2 capitalize text-text-secondary"><PlatformIcon name={String(t.category).toLowerCase()} size={18} />{t.category}</span></td>
+                                        <td className="px-6 py-3"><span className="flex items-center gap-2 text-text-secondary"><PlatformIcon name={String(t.category).toLowerCase()} size={18} />{cap(t.category)}</span></td>
                     <td className="font-mono-nums px-6 py-3 text-text-secondary">{new Date(t.created_at).toLocaleDateString('es-ES')}</td>
                     <td className={`font-mono-nums px-6 py-3 text-right font-bold ${t.type === 'ingreso' ? 'text-profit' : 'text-expense'}`}>{t.type === 'ingreso' ? '+' : '−'}{money(Number(t.amount))}</td>
                   </tr>
