@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter, Instrument_Serif, Caveat } from 'next/font/google';
+import { Inter, Instrument_Serif } from 'next/font/google';
 import './globals.css';
 import BottomNav from '@/components/BottomNav';
 
@@ -15,12 +15,6 @@ const serif = Instrument_Serif({
   weight: ['400'],
 });
 
-const script = Caveat({
-  subsets: ['latin'],
-  variable: '--font-script',
-  weight: ['500', '600'],
-});
-
 export const viewport = {
   width: 'device-width',
   initialScale: 1,
@@ -29,7 +23,7 @@ export const viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'Flipscale — Reventa con inteligencia',
+  title: 'Flipscale',
   description:
     'Flipscale convierte cada venta y cada gasto en decisiones. Beneficio real por plataforma, en tiempo real, sin hojas de cálculo.',
   manifest: '/manifest.json',
@@ -48,7 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="es" className="scroll-smooth">
       <body
-        className={`${inter.variable} ${serif.variable} ${script.variable} font-sans bg-paper text-brand-900 antialiased`}
+        className={`${inter.variable} ${serif.variable} font-sans bg-paper text-brand-900 antialiased`}
       >
         <script
           dangerouslySetInnerHTML={{
