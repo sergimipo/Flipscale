@@ -106,6 +106,37 @@ export default function ToolsPage() {
 
   const removeItem = (id) => setItems((prev) => prev.filter((it) => it.id !== id));
 
+  const downloadAll = async () => {
+    const cleanItems = items.filter((it) => it.status === 'clean' && it.cleanUrl);
+    if (cleanItems.length === 0) return;
+
+    if (window.showDirectoryPicker) {
+      try {
+        const dirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
+        for (const it of cleanItems) {
+          const res = await fetch(it.cleanUrl);
+          const blob = await res.blob();
+          const fileHandle = await dirHandle.getFileHandle(outName(it.file), { create: true });
+          const writable = await fileHandle.createWritable();
+          await writable.write(blob);
+          await writable.close();
+        }
+        return;
+      } catch (e) {
+        if (e.name === 'AbortError') return;
+      }
+    }
+
+    for (const it of cleanItems) {
+      const a = document.createElement('a');
+      a.href = it.cleanUrl;
+      a.download = outName(it.file);
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+  };
+
   const totalMeta = items.reduce((s, it) => s + it.metaCount, 0);
   const cleanCount = items.filter((it) => it.status === 'clean').length;
   const pendingCount = items.filter((it) => it.status === 'pending' || it.status === 'error').length;
@@ -203,17 +234,25 @@ export default function ToolsPage() {
                     <span className="font-semibold text-profit">{cleanCount}</span> limpias
                   </span>
                 </div>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   <button
                     onClick={() => setItems([])}
                     className="rounded-md px-4 py-2 text-sm font-medium text-text-secondary transition hover:bg-paper hover:text-brand-900"
                   >
                     Vaciar lista
                   </button>
+                  {cleanCount > 0 && (
+                    <button
+                      onClick={downloadAll}
+                      className="rounded-md bg-brand-900 px-5 py-2 text-sm font-semibold text-paper transition hover:bg-brand-800"
+                    >
+                      Descargar todo ({cleanCount})
+                    </button>
+                  )}
                   <button
                     onClick={cleanAll}
                     disabled={processing || pendingCount === 0}
-                    className="rounded-md bg-brand-900 px-5 py-2 text-sm font-semibold text-paper transition hover:bg-brand-800 disabled:opacity-60"
+                    className="rounded-md border border-brand-900/15 bg-white px-5 py-2 text-sm font-semibold text-brand-900 transition hover:bg-paper disabled:opacity-60"
                   >
                     {processing ? 'Limpiando…' : `Limpiar todo (${pendingCount})`}
                   </button>
@@ -253,7 +292,7 @@ export default function ToolsPage() {
                         <a
                           href={it.cleanUrl}
                           download={outName(it.file)}
-                          className="rounded-md bg-brand-900 px-4 py-2 text-xs font-semibold text-paper transition hover:bg-brand-800"
+                          className="rounded-md bg-brand-900/5 px-4 py-2 text-xs font-semibold text-brand-900 transition hover:bg-brand-900/10"
                         >
                           Descargar
                         </a>
