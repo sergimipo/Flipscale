@@ -110,6 +110,7 @@ export default function ToolsPage() {
     const cleanItems = items.filter((it) => it.status === 'clean' && it.cleanUrl);
     if (cleanItems.length === 0) return;
 
+    // 1) Chrome/Edge desktop → selector de carpeta
     if (window.showDirectoryPicker) {
       try {
         const dirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
@@ -127,6 +128,25 @@ export default function ToolsPage() {
       }
     }
 
+    // 2) iOS / Android → share sheet nativo
+    if (navigator.canShare) {
+      try {
+        const files = [];
+        for (const it of cleanItems) {
+          const res = await fetch(it.cleanUrl);
+          const blob = await res.blob();
+          files.push(new File([blob], outName(it.file), { type: blob.type }));
+        }
+        if (files.length && navigator.canShare({ files })) {
+          await navigator.share({ files, title: 'Flipscale — fotos limpias' });
+          return;
+        }
+      } catch (e) {
+        if (e.name === 'AbortError') return;
+      }
+    }
+
+    // 3) Fallback → descargas individuales
     for (const it of cleanItems) {
       const a = document.createElement('a');
       a.href = it.cleanUrl;
